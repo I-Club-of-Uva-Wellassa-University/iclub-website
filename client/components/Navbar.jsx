@@ -2,11 +2,10 @@ import { lenis } from '../src/components/smoothScroll'
 import { X, Menu } from 'lucide-react'
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
-
 const links = [
   { label: 'About', href: '#about' },
   { label: 'TimeLine', href: '#timeLine' },
-  { label: 'Team', href: '#team'},
+  { label: 'Team', href: '#team' },
   { label: 'Stories', href: '#stories' },
   { label: 'Contact', href: '#contact' },
 ]
@@ -97,13 +96,13 @@ const Navbar = () => {
     e.preventDefault()
     setActive(link.label)
     setOpen(false)
-  
+
     const target = document.getElementById(link.href.slice(1))
     if (!target) return
-  
+
     isManualScrolling.current = true
     if (scrollTimeout.current) clearTimeout(scrollTimeout.current)
-  
+
     setTimeout(() => {
       if (lenis) {
         lenis.start()
@@ -112,7 +111,7 @@ const Navbar = () => {
         target.scrollIntoView({ behavior: 'smooth' })
       }
     }, 50)
-  
+
     scrollTimeout.current = setTimeout(() => {
       isManualScrolling.current = false
     }, 1700)
@@ -164,10 +163,15 @@ const Navbar = () => {
           ))}
         </ul>
 
-        <button className='group relative hidden h-12 items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-cyan-100 to-cyan-300 px-7 text-[16px] font-medium text-ink shadow-lg shadow-cyan-300/10 transition-all duration-300 hover:scale-105 hover:shadow-cyan-300/30 md:flex'>
+        <a
+          href='https://forms.gle/VLxmnQdqjeVxePoq9'
+          target='_blank'
+          rel='noopener noreferrer'
+          className='group relative hidden h-12 items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-cyan-100 to-cyan-300 px-7 text-[16px] font-medium text-ink shadow-lg shadow-cyan-300/10 transition-all duration-300 hover:scale-105 hover:shadow-cyan-300/30 md:flex'
+        >
           <span className='absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/70 to-transparent transition-transform duration-700 group-hover:translate-x-full' />
           <span className='relative'>Register</span>
-        </button>
+        </a>
 
         <button
           onClick={() => setOpen(!open)}
@@ -208,9 +212,11 @@ const Navbar = () => {
         </ul>
 
         <a
-          href='#contact'
+          href='https://forms.gle/VLxmnQdqjeVxePoq9'
+          target='_blank'
+          rel='noopener noreferrer'
           tabIndex={open ? 0 : -1}
-          onClick={(e) => handleNavClick(e, { label: 'Contact', href: '#contact' })}
+          onClick={() => setOpen(false)}
           style={{ transitionDelay: open ? '700ms' : '0ms' }}
           className={`mt-10 flex h-12 w-fit items-center rounded-full bg-gradient-to-r from-cyan-100 to-cyan-300 px-7 font-medium text-ink transition-all duration-500 ${
             open ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
