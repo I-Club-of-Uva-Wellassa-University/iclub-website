@@ -7,7 +7,7 @@ import Stories from '../landing/Stories'
 import TimelineSection from '../landing/TimelineSection'
 import Team from '../landing/Team'
 import ContactSection from '../landing/ContactSection'
-import SmoothScroll from './components/smoothScroll'
+import SmoothScroll from './components/SmoothScroll'
 
 const Site = () => {
   useEffect(() => {
