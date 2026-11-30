@@ -3,7 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "@fontsource-variable/geist";
 import "./ContactSection.css";
-import { lenis } from "../src/components/smoothScroll";
+import { lenis } from "../src/components/SmoothScroll";
 
 gsap.registerPlugin(ScrollTrigger);
 

@@ -1,4 +1,4 @@
-import { lenis } from '../src/components/smoothScroll'
+import { lenis } from '../src/components/SmoothScroll'
 import { X, Menu } from 'lucide-react'
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
