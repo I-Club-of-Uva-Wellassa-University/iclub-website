@@ -70,7 +70,7 @@ const SOCIAL_CHANNELS = [
   },
 ];
 
-const DEVELOPERS = ['Mr. Prashasthi Malith', 'Mr. Kavindu Sandeepa', 'Mr. Thilina']
+const DEVELOPERS = ['Mr. Prashasthi Malith', 'Mr. Kavindu Sandeepa', 'Mr. Ishan Thilina']
 
 export default function ContactSection() {
   const sectionRef = useRef(null);
