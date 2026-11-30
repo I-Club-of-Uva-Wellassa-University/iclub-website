@@ -15,55 +15,29 @@ export const TIMELINE_SECTIONS = [
     items: [
       {
         id: "ong-1",
-        year: "2025",
+        year: "2026",
         type: "down",
         localIdx: 1,
-        positionX: 600,
-        title: "Tech Fiesta 2025",
-        subtitle: "Flagship Innovation Summit",
-        highlight: "University-Wide Expo",
+        positionX: 1050,
+        title: "Elle Challenge",
+        subtitle: "Fight for one Trophy",
+        highlight: "Clash of Elle",
         description:
-          "A full week of industry guest talks, live hardware exhibitions, and collaborative software showcases at UWU.",
+          "Speed, power, and teamwork! An exciting Elle Challenge organized by Uva Wellassa University students.",
         image: "/timeline/5.jpg",
       },
       {
         id: "ong-2",
-        year: "2025",
+        year: "2026",
         type: "down",
         localIdx: 2,
-        positionX: 1350,
-        title: "HackDay 24-Hour",
-        subtitle: "Build for Sri Lanka",
-        highlight: "Active Hackathon",
+        positionX: 1900,
+        title: "Saruwath Dansala",
+        subtitle: "Sharing kindness on Poya day",
+        highlight: "Saruwath Dansala",
         description:
-          "Undergraduates team up for a non-stop 24-hour product engineering marathon mentored by industry engineers.",
+          "Organized by Uva Wellassa University students on this sacred Poya day",
         image: "/timeline/3.jpg",
-      },
-      {
-        id: "ong-3",
-        year: "2026",
-        type: "down",
-        localIdx: 3,
-        positionX: 2100,
-        title: "iClub Digital Portal",
-        subtitle: "Open-Source Ecosystem",
-        highlight: "Platform Release",
-        description:
-          "Developing a unified student resource hub, event registration system, and project repository.",
-        image: "/timeline/2.jpg",
-      },
-      {
-        id: "ong-4",
-        year: "2026",
-        type: "down",
-        localIdx: 4,
-        positionX: 2850,
-        title: "Industry Bridge",
-        subtitle: "Career & Mentorship",
-        highlight: "Undergraduate Track",
-        description:
-          "Connecting final-year and second-year undergraduates directly with software architects and tech leads.",
-        image: "/timeline/4.jpg",
       },
     ],
   },
@@ -75,55 +49,29 @@ export const TIMELINE_SECTIONS = [
     items: [
       {
         id: "past-1",
-        year: "2018",
+        year: "2025",
         type: "down",
         localIdx: 1,
-        positionX: 3950,
-        title: "iClub Inauguration",
-        subtitle: "The Beginning of Our Journey",
-        highlight: "Official Club Launch",
+        positionX: 3150,
+        title: "Sip of Kindness",
+        subtitle: "Warmth of Kottamalli Dansala",
+        highlight: "Kottamalli Dansala",
         description:
-          "We started iClub to bring students together, share tech ideas, and build a strong creative community inside the university.",
-        image: "/timeline/1.jpg",
+          "A comforting Kottamalli Dansala organized by Uva Wellassa University students to share warmth and care.",
+        image: "/timeline/6.jpg",
       },
       {
         id: "past-2",
-        year: "2019",
+        year: "2025",
         type: "down",
         localIdx: 2,
-        positionX: 4700,
-        title: "CodeSprint 1.0",
-        subtitle: "Algorithmic Challenge",
-        highlight: "150+ Coders",
+        positionX: 4000,
+        title: "Akurata Rukulak 2022-2026",
+        subtitle: "Empowering children in need through education",
+        highlight: "Akurata Rukulak",
         description:
-          "First inter-batch competitive programming contest focused on data structures and problem-solving.",
-        image: "/timeline/2.jpg",
-      },
-      {
-        id: "past-3",
-        year: "2021",
-        type: "down",
-        localIdx: 3,
-        positionX: 5450,
-        title: "WebDev Bootcamp",
-        subtitle: "Full-Stack Series",
-        highlight: "Hands-On Sessions",
-        description:
-          "Intensive weekend workshops covering modern React, Node.js, and cloud deployment fundamentals.",
-        image: "/timeline/3.jpg",
-      },
-      {
-        id: "past-4",
-        year: "2023",
-        type: "down",
-        localIdx: 4,
-        positionX: 6200,
-        title: "Annual AGM & Awards",
-        subtitle: "Leadership Transition",
-        highlight: "Celebrating Growth",
-        description:
-          "Recognized top student contributors and inducted the new executive committee for the upcoming term.",
-        image: "/timeline/4.jpg",
+          "A charity project by Uva Wellassa University students to donate school supplies to children in need.",
+        image: "/timeline/1.jpg",
       },
     ],
   },
@@ -135,55 +83,42 @@ export const TIMELINE_SECTIONS = [
     items: [
       {
         id: "fut-1",
-        year: "2026",
+        year: "2027",
         type: "down",
         localIdx: 1,
-        positionX: 7300,
-        title: "AI & Robotics Lab",
-        subtitle: "Next-Gen Research",
-        highlight: "Smart Systems",
+        positionX: 5250,
+        title: "Technology and Innovation Challenge",
+        subtitle: "Innovate. Build. Inspire",
+        highlight: "InnoSpark UWU",
         description:
-          "Launching dedicated student study groups for embedded systems, computer vision, and applied LLMs.",
-        image: "/timeline/1.jpg",
+          "Uva Wellassa University students turning creative ideas into smart solutions.",
+        image: "/timeline/7.jpg",
       },
       {
         id: "fut-2",
         year: "2027",
         type: "down",
         localIdx: 2,
-        positionX: 8050,
-        title: "Inter-Uni CTF",
-        subtitle: "Cybersecurity Arena",
-        highlight: "National Capture Flag",
+        positionX: 6100,
+        title: "Technology Career Fair",
+        subtitle: "Where Talent Meets Tech",
+        highlight: "TechBridge UWU",
         description:
-          "Hosting an island-wide ethical hacking and network defense tournament for university teams.",
-        image: "/timeline/4.jpg",
+          "A career fair connecting Uva Wellassa University students with leading tech companies and opportunities.",
+        image: "/timeline/9.jpg",
       },
       {
         id: "fut-3",
         year: "2027",
         type: "down",
         localIdx: 3,
-        positionX: 8800,
-        title: "Cloud Native Day",
-        subtitle: "DevOps & Architecture",
-        highlight: "AWS & Kubernetes",
+        positionX: 6950,
+        title: "Aesthetic Program",
+        subtitle: "Colors of Art & Soul",
+        highlight: "KalaRasa UWU",
         description:
-          "Hands-on cloud infrastructure labs teaching container orchestration and scalable microservice design.",
-        image: "/timeline/3.jpg",
-      },
-      {
-        id: "fut-4",
-        year: "2027",
-        type: "down",
-        localIdx: 4,
-        positionX: 9550,
-        title: "iClub Incubator",
-        subtitle: "Student Startups",
-        highlight: "Seed Pitch Night",
-        description:
-          "Supporting undergraduate founder teams to turn final-year research projects into commercial SaaS products.",
-        image: "/timeline/2.jpg",
+          "An aesthetic showcase by Uva Wellassa University students celebrating, dance, drama, and creative arts.",
+        image: "/timeline/8.jpg",
       },
     ],
   },
@@ -199,13 +134,27 @@ const ALL_MILESTONES = TIMELINE_SECTIONS.flatMap((section) =>
 );
 
 const TRANSITION_GATES = [
-  { pos: 300, label: "ONGOING START", sectionKey: "ongoing" },
-  { pos: 3450, label: "EXPLORE PAST", sectionKey: "past" },
-  { pos: 6800, label: "EXPLORE FUTURE", sectionKey: "future" },
+  { pos: 550, label: "ONGOING START", sectionKey: "ongoing" },
+  { pos: 2650, label: "EXPLORE PAST", sectionKey: "past" },
+  { pos: 4750, label: "EXPLORE FUTURE", sectionKey: "future" },
 ];
 
-const LOOP_START_X = 10400;
+const LOOP_START_X = 7900;
+const MAIN_LINE_END_X = LOOP_START_X - 122;
+const CENTER_RATIO = 0.46;
+const LOOP_SCROLL_DIST = 950;
 const GLITCH_CHARS = "!<>-_\\/[]{}=+*^?#01";
+
+const getLayoutMetrics = () => {
+  const vw = window.innerWidth;
+  const maxTx = Math.max(0, LOOP_START_X + 420 - vw);
+  const centerLead = vw * CENTER_RATIO;
+  const tailDist = Math.max(0, MAIN_LINE_END_X - (maxTx + centerLead));
+  const totalDist = maxTx + tailDist + LOOP_SCROLL_DIST;
+  const p1End = totalDist > 0 ? maxTx / totalDist : 0.8;
+  const p2End = totalDist > 0 ? (maxTx + tailDist) / totalDist : 0.88;
+  return { vw, maxTx, centerLead, tailDist, totalDist, p1End, p2End };
+};
 
 export default function TimelineSection() {
   const sectionRef = useRef(null);
@@ -230,6 +179,7 @@ export default function TimelineSection() {
   });
 
   const activeTrackRef = useRef("ongoing");
+  const activeLocalIndexRef = useRef(1);
 
   const updateNavPill = () => {
     const btn = switchBtnRefs.current[activeTrack];
@@ -303,9 +253,6 @@ export default function TimelineSection() {
         const track = trackRef.current;
         if (!track) return;
 
-        const getMaxTranslateX = () =>
-          Math.max(0, LOOP_START_X + 420 - window.innerWidth);
-
         const svgPaths = gsap.utils.toArray(".iclub-tl-svg-draw");
         svgPaths.forEach((path) => {
           const len = path.getTotalLength();
@@ -326,15 +273,15 @@ export default function TimelineSection() {
 
         const milestoneEls = gsap.utils.toArray(".iclub-tl-milestone");
         const milestoneStates = milestoneEls.map((ms, index) => {
-          const q = (sel) => ms.querySelector(sel) || document.createElement("div")
-          const dot = q(".iclub-tl-node-dot")
-          const branchLine = q(".iclub-tl-branch-path")
-          const circleRing = q(".iclub-tl-circle-ring")
-          const portal = q(".iclub-tl-portal-glow")
-          const yearText = q(".iclub-tl-year")
-          const popoutCard = q(".iclub-tl-popout-card")
-          const descConnector = q(".iclub-tl-desc-connector")
-          const descBox = q(".iclub-tl-desc-box")
+          const q = (sel) => ms.querySelector(sel) || document.createElement("div");
+          const dot = q(".iclub-tl-node-dot");
+          const branchLine = q(".iclub-tl-branch-path");
+          const circleRing = q(".iclub-tl-circle-ring");
+          const portal = q(".iclub-tl-portal-glow");
+          const yearText = q(".iclub-tl-year");
+          const popoutCard = q(".iclub-tl-popout-card");
+          const descConnector = q(".iclub-tl-desc-connector");
+          const descBox = q(".iclub-tl-desc-box");
 
           const popupTl = gsap.timeline({ paused: true });
 
@@ -342,23 +289,23 @@ export default function TimelineSection() {
             .to(dot, { scale: 1, duration: 0.22, ease: "back.out(2.5)" })
             .to(
               branchLine,
-              { strokeDashoffset: 0, duration: 0.3, ease: "power2.out" },
+              { strokeDashoffset: 0, duration: 0.28, ease: "power2.out" },
               "-=0.1"
             )
             .to(
               circleRing,
-              { strokeDashoffset: 0, duration: 0.38, ease: "power2.out" },
-              "-=0.18"
+              { strokeDashoffset: 0, duration: 0.34, ease: "power2.out" },
+              "-=0.16"
             )
             .to(
               portal,
-              { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(1.7)" },
-              "-=0.3"
+              { scale: 1, opacity: 1, duration: 0.28, ease: "back.out(1.7)" },
+              "-=0.26"
             )
             .to(
               yearText,
-              { opacity: 1, y: 0, z: 30, duration: 0.3, ease: "power3.out" },
-              "-=0.28"
+              { opacity: 1, y: 0, z: 30, duration: 0.28, ease: "power3.out" },
+              "-=0.24"
             )
             .to(
               popoutCard,
@@ -368,15 +315,15 @@ export default function TimelineSection() {
                 rotationY: 0,
                 rotationX: 0,
                 z: 50,
-                duration: 0.45,
-                ease: "back.out(1.8)",
+                duration: 0.42,
+                ease: "back.out(1.7)",
               },
-              "-=0.26"
+              "-=0.22"
             )
             .to(
               descConnector,
-              { scaleY: 1, opacity: 1, duration: 0.28, ease: "power2.out" },
-              "-=0.38"
+              { scaleY: 1, opacity: 1, duration: 0.24, ease: "power2.out" },
+              "-=0.34"
             )
             .to(
               descBox,
@@ -385,10 +332,10 @@ export default function TimelineSection() {
                 scale: 1,
                 y: 0,
                 z: 30,
-                duration: 0.42,
-                ease: "back.out(1.7)",
+                duration: 0.38,
+                ease: "back.out(1.6)",
               },
-              "-=0.28"
+              "-=0.24"
             );
 
           return {
@@ -400,142 +347,189 @@ export default function TimelineSection() {
           };
         });
 
+        const animState = { p: 0 };
+
+        const applyFrame = (p) => {
+          if (!sectionRef.current || !trackRef.current) return;
+
+          const { maxTx, centerLead, p1End, p2End } = getLayoutMetrics();
+
+          if (bottomBarRef.current) {
+            bottomBarRef.current.style.width = `${Math.min(100, p * 100)}%`;
+          }
+
+          const trackPhase = p1End > 0 ? Math.min(1, p / p1End) : 1;
+          const currentTrackX = -trackPhase * maxTx;
+
+          gsap.set(trackRef.current, {
+            x: currentTrackX,
+            force3D: true,
+          });
+
+          const startLead = Math.min(centerLead, 260);
+          const rampT = Math.min(1, (-currentTrackX) / 150);
+          const rampEase = 1 - Math.pow(1 - rampT, 3);
+          const activeLead = startLead + rampEase * (centerLead - startLead);
+
+          let currentLineX;
+          if (p <= p1End) {
+            currentLineX = Math.min(
+              MAIN_LINE_END_X,
+              Math.max(startLead, -currentTrackX + activeLead)
+            );
+          } else if (p <= p2End) {
+            const tailPhase = p2End > p1End ? (p - p1End) / (p2End - p1End) : 1;
+            const phase1EndLineX = Math.min(MAIN_LINE_END_X, maxTx + centerLead);
+            currentLineX =
+              phase1EndLineX + tailPhase * (MAIN_LINE_END_X - phase1EndLineX);
+          } else {
+            currentLineX = MAIN_LINE_END_X;
+          }
+
+          if (mainLineRef.current) {
+            const rightClip = Math.max(0, MAIN_LINE_END_X - currentLineX);
+            mainLineRef.current.style.clipPath = `inset(-36px ${rightClip.toFixed(
+              2
+            )}px -36px -36px)`;
+          }
+
+          let detectedSection = "ongoing";
+          if (currentLineX >= 4750) {
+            detectedSection = "future";
+          } else if (currentLineX >= 2650) {
+            detectedSection = "past";
+          }
+
+          if (detectedSection !== activeTrackRef.current) {
+            activeTrackRef.current = detectedSection;
+            setActiveTrack(detectedSection);
+          }
+
+          let currentLocalIdx = 1;
+          milestoneStates.forEach((item) => {
+            if (currentLineX >= item.posX - 4) {
+              if (item.data.sectionKey === detectedSection) {
+                currentLocalIdx = item.data.localIdx;
+              }
+              if (!item.isVisible) {
+                item.isVisible = true;
+                item.popupTl.play();
+              }
+            } else {
+              if (item.isVisible) {
+                item.isVisible = false;
+                item.popupTl.reverse();
+              }
+            }
+          });
+
+          if (currentLocalIdx !== activeLocalIndexRef.current) {
+            activeLocalIndexRef.current = currentLocalIdx;
+            setActiveLocalIndex(currentLocalIdx);
+          }
+
+          milestoneStates.forEach((item) => {
+            if (!item.el || !item.el.isConnected) return;
+            const screenX = item.posX + currentTrackX;
+            if (screenX < 60) {
+              const fadeOutRatio = Math.max(0, (screenX + 260) / 320);
+              gsap.set(item.el, {
+                opacity: fadeOutRatio,
+                x: -(1 - fadeOutRatio) * 36,
+                filter: `blur(${((1 - fadeOutRatio) * 4).toFixed(2)}px)`,
+              });
+            } else {
+              gsap.set(item.el, {
+                opacity: 1,
+                x: 0,
+                filter: "none",
+              });
+            }
+          });
+
+          const loopEls = [endLoopPathRef.current, endLoopGlowRef.current].filter(
+            Boolean
+          );
+
+          if (loopEls.length === 2 && loopLen > 0) {
+            if (p > p2End) {
+              const loopProgress = Math.min(
+                1,
+                (p - p2End) / Math.max(0.001, 1 - p2End)
+              );
+              gsap.set(loopEls, {
+                strokeDashoffset: loopLen * (1 - loopProgress),
+              });
+              if (endArrowRef.current) {
+                gsap.set(endArrowRef.current, {
+                  opacity: loopProgress > 0.55 ? 1 : 0,
+                  y: loopProgress * 20,
+                  pointerEvents: loopProgress > 0.55 ? "auto" : "none",
+                });
+              }
+            } else {
+              gsap.set(loopEls, { strokeDashoffset: loopLen });
+              if (endArrowRef.current) {
+                gsap.set(endArrowRef.current, {
+                  opacity: 0,
+                  y: 0,
+                  pointerEvents: "none",
+                });
+              }
+            }
+          }
+        };
+
+        applyFrame(0);
+
         const masterTl = gsap.timeline({
           scrollTrigger: {
             trigger: sectionRef.current,
             pin: true,
-            scrub: 0.75,
+            scrub: 0.85,
             refreshPriority: 1,
-            end: () => `+=${getMaxTranslateX() + 1300}`,
+            end: () => `+=${Math.round(getLayoutMetrics().totalDist)}`,
             invalidateOnRefresh: true,
+            onRefresh: (self) => {
+              stInstanceRef.current = self;
+              applyFrame(animState.p);
+            },
             onUpdate: (self) => {
-              if (!sectionRef.current || !trackRef.current) return
-              stInstanceRef.current = self
-              const p = self.progress;
-
-              if (bottomBarRef.current) {
-                bottomBarRef.current.style.width = `${Math.min(100, p * 100)}%`;
-              }
-
-              const horizPhase = Math.min(1, p / 0.91);
-              const maxTx = getMaxTranslateX();
-              const currentTrackX = -horizPhase * maxTx;
-
-              const drawLeadX = Math.min(
-                window.innerWidth * 0.72,
-                260 + horizPhase * (window.innerWidth * 0.48)
-              );
-              const currentLineX = Math.min(
-                LOOP_START_X,
-                Math.max(200, -currentTrackX + drawLeadX)
-              );
-
-              if (mainLineRef.current) {
-                mainLineRef.current.style.width = `${currentLineX}px`;
-              }
-
-              let detectedSection = "ongoing";
-              if (currentLineX >= 6800) {
-                detectedSection = "future";
-              } else if (currentLineX >= 3450) {
-                detectedSection = "past";
-              }
-
-              if (detectedSection !== activeTrackRef.current) {
-                activeTrackRef.current = detectedSection;
-                setActiveTrack(detectedSection);
-              }
-
-              let currentLocalIdx = 1;
-              milestoneStates.forEach((item) => {
-                if (currentLineX >= item.posX - 10) {
-                  if (item.data.sectionKey === detectedSection) {
-                    currentLocalIdx = item.data.localIdx;
-                  }
-                  if (!item.isVisible) {
-                    item.isVisible = true;
-                    item.popupTl.play();
-                  }
-                } else {
-                  if (item.isVisible) {
-                    item.isVisible = false;
-                    item.popupTl.reverse();
-                  }
-                }
-              });
-              setActiveLocalIndex(currentLocalIdx);
-
-              milestoneStates.forEach((item) => {
-                if (!item.el || !item.el.isConnected) return
-                const screenX = item.posX + currentTrackX;
-                if (screenX < 150) {
-                  const fadeOutRatio = Math.max(0, (screenX + 120) / 270);
-                  gsap.set(item.el, {
-                    opacity: fadeOutRatio,
-                    x: -(1 - fadeOutRatio) * 45,
-                    filter: `blur(${((1 - fadeOutRatio) * 4.5).toFixed(2)}px)`,
-                  });
-                } else {
-                  gsap.set(item.el, {
-                    opacity: 1,
-                    x: 0,
-                    filter: "blur(0px)",
-                  });
-                }
-              });
-
-              const loopEls = [endLoopPathRef.current, endLoopGlowRef.current].filter(Boolean)
-
-              if (loopEls.length === 2 && loopLen > 0) {
-                if (p > 0.91) {
-                  const loopProgress = Math.min(1, (p - 0.91) / 0.09)
-                  gsap.set(loopEls, { strokeDashoffset: loopLen * (1 - loopProgress) })
-                  if (endArrowRef.current) {
-                    gsap.set(endArrowRef.current, {
-                      opacity: loopProgress > 0.55 ? 1 : 0,
-                      y: loopProgress * 20,
-                      pointerEvents: loopProgress > 0.55 ? 'auto' : 'none',
-                    })
-                  }
-                } else {
-                  gsap.set(loopEls, { strokeDashoffset: loopLen })
-                  if (endArrowRef.current) {
-                    gsap.set(endArrowRef.current, { opacity: 0, y: 0, pointerEvents: 'none' })
-                  }
-                }
-              } else if (loopLen > 0) {
-                gsap.set([endLoopPathRef.current, endLoopGlowRef.current], {
-                  strokeDashoffset: loopLen,
-                });
-                if (endArrowRef.current) {
-                  gsap.set(endArrowRef.current, {
-                    opacity: 0,
-                    y: 0,
-                    pointerEvents: "none",
-                  });
-                }
-              }
+              stInstanceRef.current = self;
             },
           },
         });
 
-        masterTl
-          .to(track, {
-            x: () => -getMaxTranslateX(),
-            ease: "none",
-            duration: 0.91,
-          })
-          .to(track, {
-            x: () => -getMaxTranslateX(),
-            ease: "none",
-            duration: 0.09,
-          });
+        masterTl.to(animState, {
+          p: 1,
+          ease: "none",
+          duration: 1,
+          onUpdate: () => applyFrame(animState.p),
+        });
       },
       sectionRef
     );
 
     return () => mm.revert();
   }, []);
+
+  const scrollToMilestone = (positionX) => {
+    const st = stInstanceRef.current;
+    if (!st) return;
+
+    const { maxTx, centerLead, totalDist } = getLayoutMetrics();
+    const targetTrackScroll = Math.max(
+      0,
+      Math.min(maxTx, positionX - centerLead + 16)
+    );
+    const totalProgress = totalDist > 0 ? targetTrackScroll / totalDist : 0;
+    const targetScrollY = st.start + totalProgress * (st.end - st.start);
+
+    window.scrollTo({
+      top: targetScrollY,
+      behavior: "smooth",
+    });
+  };
 
   const handleSwitchSection = (targetKey) => {
     const st = stInstanceRef.current;
@@ -544,25 +538,11 @@ export default function TimelineSection() {
       return;
     }
 
-    const maxTx = Math.max(0, LOOP_START_X + 420 - window.innerWidth);
-    let targetWorldX = 0;
-
-    if (targetKey === "ongoing") {
-      targetWorldX = 0;
-    } else if (targetKey === "past") {
-      targetWorldX = Math.max(0, 3950 - window.innerWidth * 0.32);
-    } else if (targetKey === "future") {
-      targetWorldX = Math.max(0, 7300 - window.innerWidth * 0.32);
+    const targetSection = TIMELINE_SECTIONS.find((s) => s.key === targetKey);
+    const firstItem = targetSection?.items?.[0];
+    if (firstItem) {
+      scrollToMilestone(firstItem.positionX);
     }
-
-    const horizRatio = maxTx > 0 ? Math.min(1, targetWorldX / maxTx) : 0;
-    const totalProgress = horizRatio * 0.91;
-    const targetScrollY = st.start + totalProgress * (st.end - st.start);
-
-    window.scrollTo({
-      top: targetScrollY,
-      behavior: "smooth",
-    });
   };
 
   const handleZoneEnter = (e) => {
@@ -728,15 +708,22 @@ export default function TimelineSection() {
             <span className="iclub-tl-solid-title">iClub</span>
           </div>
 
-          <div className="iclub-tl-track" ref={trackRef}>
+          <div
+            className="iclub-tl-track"
+            ref={trackRef}
+            style={{ width: `${LOOP_START_X + 500}px` }}
+          >
             <div
               className="iclub-tl-line-base"
-              style={{ width: `${LOOP_START_X}px` }}
+              style={{ width: `${MAIN_LINE_END_X}px` }}
             ></div>
             <div
               className="iclub-tl-line-glow"
               ref={mainLineRef}
-              style={{ backgroundSize: `${LOOP_START_X}px 100%` }}
+              style={{
+                width: `${MAIN_LINE_END_X}px`,
+                backgroundSize: `${MAIN_LINE_END_X}px 100%`,
+              }}
             ></div>
 
             {TRANSITION_GATES.map((mk, idx) => (
@@ -805,6 +792,7 @@ export default function TimelineSection() {
 
                   <div
                     className="iclub-tl-hover-zone"
+                    onClick={() => scrollToMilestone(item.positionX)}
                     onMouseEnter={handleZoneEnter}
                     onMouseMove={handleZoneMove}
                     onMouseLeave={handleZoneLeave}
@@ -850,7 +838,6 @@ export default function TimelineSection() {
               className="iclub-tl-end-loop-container"
               style={{ left: `${LOOP_START_X}px` }}
             >
-
               <img
                 src="/Logo/ilogo.png"
                 alt="iClub Logo"
