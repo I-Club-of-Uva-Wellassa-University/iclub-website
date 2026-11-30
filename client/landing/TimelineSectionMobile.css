@@ -1,0 +1,573 @@
+.iclub-tlm-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #b5e0f7 0%, #d8f0fc 50%, #cbeafb 100%);
+  color: #0d436b;
+  padding: 84px 16px 70px 16px;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  font-family: 'Geist Variable', 'Geist', system-ui, -apple-system, sans-serif;
+  user-select: none;
+  transition: background 0.8s ease;
+}
+
+.iclub-tlm-wrapper.section-mood-ongoing {
+  background: linear-gradient(180deg, #b5e0f7 0%, #d8f0fc 50%, #cbeafb 100%);
+}
+
+.iclub-tlm-wrapper.section-mood-past {
+  background: linear-gradient(180deg, #bfd8ec 0%, #ddebf7 50%, #cbeafb 100%);
+}
+
+.iclub-tlm-wrapper.section-mood-future {
+  background: linear-gradient(180deg, #b4dcf9 0%, #d6eaff 50%, #cbeafb 100%);
+}
+
+.iclub-tlm-wrapper *,
+.iclub-tlm-wrapper *::before,
+.iclub-tlm-wrapper *::after {
+  font-family: 'Geist Variable', 'Geist', system-ui, -apple-system, sans-serif;
+  box-sizing: border-box;
+}
+
+.iclub-tlm-sticky-hud {
+  position: sticky;
+  top: 76px;
+  z-index: 30;
+  background: rgba(203, 234, 251, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 12px 12px 14px;
+  border-radius: 22px;
+  margin-bottom: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow: 0 10px 26px rgba(13, 67, 107, 0.1);
+}
+
+.iclub-tlm-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.iclub-tlm-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.86);
+  padding: 4px 12px;
+  border-radius: 30px;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  color: #0d436b;
+  margin-bottom: 6px;
+}
+
+.iclub-tlm-dot {
+  width: 7px;
+  height: 7px;
+  background: #00b4d8;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: background 0.5s ease, box-shadow 0.5s ease;
+}
+
+.iclub-tlm-dot.dot-mood-ongoing {
+  background: #00b4d8;
+  box-shadow: 0 0 8px #00b4d8;
+}
+
+.iclub-tlm-dot.dot-mood-past {
+  background: #475569;
+  box-shadow: 0 0 8px #64748b;
+}
+
+.iclub-tlm-dot.dot-mood-future {
+  background: #4f46e5;
+  box-shadow: 0 0 10px #6366f1;
+}
+
+.iclub-tlm-main-title {
+  position: relative;
+  font-size: 1.45rem;
+  font-weight: 900;
+  letter-spacing: -0.8px;
+  line-height: 1.1;
+  margin: 0;
+  background: linear-gradient(90deg, #062b45 0%, #155582 50%, #3285b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+.iclub-tlm-main-title.tlm-glitch::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  color: #00b4d8;
+  -webkit-text-fill-color: #00b4d8;
+  transform: translate(-2px, 0);
+  opacity: 0.75;
+}
+
+.iclub-tlm-header-right {
+  text-align: right;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.iclub-tlm-outline-title {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: transparent;
+  -webkit-text-stroke: 1.3px #0d4a75;
+  line-height: 1;
+}
+
+.iclub-tlm-solid-title {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: #2f74a3;
+  line-height: 0.9;
+}
+
+.iclub-tlm-nav-dock {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.78);
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+}
+
+.iclub-tlm-nav-pill {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #072a47, #0077b6);
+  transition: left 0.45s cubic-bezier(0.65, 0, 0.35, 1),
+    width 0.45s cubic-bezier(0.65, 0, 0.35, 1),
+    background 0.4s ease;
+  opacity: 0;
+  z-index: 1;
+}
+
+.iclub-tlm-nav-pill.ready {
+  opacity: 1;
+}
+
+.iclub-tlm-nav-pill.pill-mood-past {
+  background: linear-gradient(90deg, #1e293b, #475569);
+}
+
+.iclub-tlm-nav-pill.pill-mood-future {
+  background: linear-gradient(90deg, #1e1b4b, #4338ca);
+}
+
+.iclub-tlm-switch-btn {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: #1e496b;
+  padding: 7px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: color 0.25s ease;
+  white-space: nowrap;
+}
+
+.iclub-tlm-switch-btn.active {
+  color: #ffffff;
+}
+
+.iclub-tlm-track {
+  position: relative;
+  max-width: 460px;
+  margin: 0 auto;
+  padding-left: 42px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.iclub-tlm-line-base {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 14px;
+  width: 5px;
+  background: rgba(13, 67, 107, 0.16);
+  border-radius: 6px;
+}
+
+.iclub-tlm-line-glow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 13px;
+  width: 7px;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    #0d4a75 0%,
+    #00b4d8 28%,
+    #475569 55%,
+    #0284c7 78%,
+    #4f46e5 100%
+  );
+  border-radius: 6px;
+  will-change: clip-path;
+  z-index: 2;
+}
+
+.iclub-tlm-section-group {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+  scroll-margin-top: 210px;
+}
+
+.iclub-tlm-phase-divider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 8px 0 4px;
+}
+
+.iclub-tlm-phase-diamond {
+  position: absolute;
+  left: -31px;
+  width: 11px;
+  height: 11px;
+  background: #ffffff;
+  border: 2.5px solid #072a47;
+  transform: rotate(45deg);
+  z-index: 4;
+}
+
+.iclub-tlm-phase-tag {
+  display: inline-block;
+  background: rgba(7, 42, 71, 0.9);
+  color: #7cd4fc;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  padding: 5px 14px;
+  border-radius: 999px;
+}
+
+.group-past .iclub-tlm-phase-tag {
+  background: rgba(30, 41, 59, 0.92);
+  color: #cbd5e1;
+}
+
+.group-future .iclub-tlm-phase-tag {
+  background: rgba(30, 27, 75, 0.92);
+  color: #a5b4fc;
+}
+
+.iclub-tlm-item {
+  position: relative;
+  width: 100%;
+}
+
+.iclub-tlm-node-dot {
+  position: absolute;
+  top: 18px;
+  left: -26px;
+  width: 22px;
+  height: 22px;
+  background: #0d4a75;
+  border: 4px solid #ffffff;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  box-shadow: 0 0 14px rgba(0, 180, 216, 0.75);
+  z-index: 5;
+}
+
+.iclub-tlm-node-dot.dot-past {
+  background: #475569;
+  box-shadow: 0 0 14px rgba(100, 116, 139, 0.75);
+}
+
+.iclub-tlm-node-dot.dot-future {
+  background: #3730a3;
+  box-shadow: 0 0 14px rgba(79, 70, 229, 0.75);
+}
+
+.iclub-tlm-branch-line {
+  position: absolute;
+  top: 16px;
+  left: -16px;
+  width: 20px;
+  height: 4px;
+  background: #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 3px 8px rgba(13, 74, 117, 0.2);
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 3;
+}
+
+.iclub-tlm-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.iclub-tlm-year-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.iclub-tlm-year {
+  font-size: 1.9rem;
+  font-weight: 900;
+  color: #072a47;
+  line-height: 1;
+  text-shadow: 0 4px 12px rgba(255, 255, 255, 0.9);
+  letter-spacing: -0.8px;
+  opacity: 0;
+  transform: translateX(-12px);
+}
+
+.iclub-tlm-step-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #2f74a3;
+  background: rgba(255, 255, 255, 0.65);
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+.iclub-tlm-media-card {
+  position: relative;
+  width: 100%;
+  margin-bottom: 22px;
+  opacity: 0;
+  transform: translateY(16px) scale(0.92);
+}
+
+.iclub-tlm-portal-glow {
+  position: absolute;
+  inset: -8px;
+  border-radius: 22px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.75),
+    rgba(0, 180, 216, 0.22)
+  );
+  filter: blur(8px);
+  z-index: 0;
+}
+
+.iclub-tlm-img-box {
+  position: relative;
+  width: 100%;
+  height: 195px;
+  border-radius: 16px;
+  z-index: 1;
+}
+
+.iclub-tlm-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 75%;
+  border-radius: 16px;
+  border: 3.5px solid #ffffff;
+  box-shadow: 0 14px 30px rgba(13, 67, 107, 0.26);
+  display: block;
+}
+
+.iclub-tlm-card-info {
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 92%;
+  background: #1e2631;
+  color: #ffffff;
+  padding: 7px 14px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  z-index: 3;
+}
+
+.iclub-tlm-card-info h4 {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #7cd4fc;
+}
+
+.iclub-tlm-card-info p {
+  margin: 2px 0 0;
+  font-size: 0.68rem;
+  line-height: 1.25;
+  color: #f1f5f9;
+}
+
+.iclub-tlm-desc-connector {
+  width: 3px;
+  height: 24px;
+  margin-left: 24px;
+  background: linear-gradient(180deg, #ffffff, #00b4d8);
+  border-radius: 4px;
+  transform-origin: top center;
+  transform: scaleY(0);
+  opacity: 0;
+}
+
+.iclub-tlm-desc-box {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  border-left: 5px solid #072a47;
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: 0 12px 26px rgba(13, 67, 107, 0.14);
+  opacity: 0;
+  transform: translateY(12px) scale(0.95);
+}
+
+.group-past .iclub-tlm-desc-box {
+  border-left-color: #475569;
+}
+
+.group-future .iclub-tlm-desc-box {
+  border-left-color: #4f46e5;
+}
+
+.iclub-tlm-desc-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #072a47;
+  color: #ffffff;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+}
+
+.group-past .iclub-tlm-desc-tag {
+  background: #334155;
+}
+
+.group-future .iclub-tlm-desc-tag {
+  background: #312e81;
+}
+
+.iclub-tlm-desc-bullet {
+  width: 6px;
+  height: 6px;
+  background: #38bdf8;
+  border-radius: 50%;
+}
+
+.iclub-tlm-highlight {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.iclub-tlm-desc-text {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: #0f2942;
+  font-weight: 500;
+}
+
+.iclub-tlm-navy-text {
+  color: #072a47;
+  font-weight: 800;
+}
+
+.iclub-tlm-end-node {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-top: 8px;
+  cursor: pointer;
+}
+
+.iclub-tlm-end-dot {
+  position: absolute;
+  left: -26px;
+  width: 18px;
+  height: 18px;
+  background: #00b4d8;
+  border: 3.5px solid #ffffff;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 12px rgba(0, 180, 216, 0.75);
+  z-index: 4;
+}
+
+.iclub-tlm-end-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.iclub-tlm-end-logo {
+  width: 64px;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 12px rgba(0, 180, 216, 0.3));
+}
+
+.iclub-tlm-end-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #072a47;
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 30px;
+  box-shadow: 0 8px 20px rgba(7, 42, 71, 0.25);
+}
+
+.iclub-tlm-end-btn span {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.iclub-tlm-arrow-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #00b4d8, #38bdf8);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  font-weight: 900;
+}
