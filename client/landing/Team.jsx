@@ -14,7 +14,6 @@ const LEADERS = [
   { id: 'senior-treasurer', role: 'Senior Treasurer', short: 'Senior Treasurer', tag: 'Academic staff' },
 ]
 
-
 const CORE_ROLES = ['Web Master', 'Chief Editor', 'Media Coordinator']
 
 const TERMS = [
@@ -103,11 +102,17 @@ const Count = ({ to }) => {
   return <span ref={ref}>0</span>
 }
 
-// one leader: a panel that opens on hover / tap
+const EXTS = ['jpg', 'jpeg', 'png']
+
 const Panel = ({ leader, name, link, termId, index, isActive, onActivate }) => {
-  const src = `/team/${termId}/${leader.id}.jpg`
+  const [extIdx, setExtIdx] = useState(0)
   const [failed, setFailed] = useState(false)
-  useEffect(() => setFailed(false), [src])
+  const src = `/team/${termId}/${leader.id}.${EXTS[extIdx]}`
+  
+  useEffect(() => {
+    setExtIdx(0)
+    setFailed(false)
+  }, [termId, leader.id])
 
   return (
     <article
@@ -133,7 +138,9 @@ const Panel = ({ leader, name, link, termId, index, isActive, onActivate }) => {
           alt=""
           loading="lazy"
           decoding="async"
-          onError={() => setFailed(true)}
+          onError={() =>
+            extIdx < EXTS.length - 1 ? setExtIdx(extIdx + 1) : setFailed(true)
+          }
           className={`absolute inset-0 h-full w-full object-cover object-top transition-[filter,transform] duration-700 ${
             isActive ? 'scale-100 grayscale-0' : 'scale-110 grayscale'
           }`}
@@ -220,6 +227,11 @@ const Team = () => {
   const [termId, setTermId] = useState(TERMS[0].id)
   const [active, setActive] = useState(0)
 
+  useEffect(() => {
+    const t = setTimeout(() => ScrollTrigger.refresh(), 1000)
+    return () => clearTimeout(t)
+  }, [])
+
   const term = TERMS.find((t) => t.id === termId)
   const termIndex = TERMS.findIndex((t) => t.id === termId)
 
@@ -292,17 +304,17 @@ const Team = () => {
       mm.add('(prefers-reduced-motion: no-preference)', () => {
         gsap.fromTo(
           '.t-label',
-          { y: 20, opacity: 0 },
+          { y: 20, opacity: 0, immediateRender: false },
           { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.t-label', start: 'top 88%' } },
         )
         gsap.fromTo(
           '.t-line',
-          { yPercent: 110 },
+          { yPercent: 110, immediateRender: false },
           { yPercent: 0, duration: 1, ease: 'power4.out', stagger: 0.12, scrollTrigger: { trigger: '.t-heading', start: 'top 80%' } },
         )
         gsap.fromTo(
           '.t-controls',
-          { y: 30, opacity: 0 },
+          { y: 30, opacity: 0, immediateRender: false },
           {
             y: 0,
             opacity: 1,
@@ -441,7 +453,6 @@ const Team = () => {
           ))}
         </div>
 
-        {/* everyone else */}
         <div className="swap-lower mt-24">
           <p className="text-sm font-medium uppercase tracking-[0.3em] text-aqua-400">Executive committee</p>
 

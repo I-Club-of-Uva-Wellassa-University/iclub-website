@@ -326,14 +326,15 @@ export default function TimelineSection() {
 
         const milestoneEls = gsap.utils.toArray(".iclub-tl-milestone");
         const milestoneStates = milestoneEls.map((ms, index) => {
-          const dot = ms.querySelector(".iclub-tl-node-dot");
-          const branchLine = ms.querySelector(".iclub-tl-branch-path");
-          const circleRing = ms.querySelector(".iclub-tl-circle-ring");
-          const portal = ms.querySelector(".iclub-tl-portal-glow");
-          const yearText = ms.querySelector(".iclub-tl-year");
-          const popoutCard = ms.querySelector(".iclub-tl-popout-card");
-          const descConnector = ms.querySelector(".iclub-tl-desc-connector");
-          const descBox = ms.querySelector(".iclub-tl-desc-box");
+          const q = (sel) => ms.querySelector(sel) || document.createElement("div")
+          const dot = q(".iclub-tl-node-dot")
+          const branchLine = q(".iclub-tl-branch-path")
+          const circleRing = q(".iclub-tl-circle-ring")
+          const portal = q(".iclub-tl-portal-glow")
+          const yearText = q(".iclub-tl-year")
+          const popoutCard = q(".iclub-tl-popout-card")
+          const descConnector = q(".iclub-tl-desc-connector")
+          const descBox = q(".iclub-tl-desc-box")
 
           const popupTl = gsap.timeline({ paused: true });
 
@@ -404,6 +405,7 @@ export default function TimelineSection() {
             trigger: sectionRef.current,
             pin: true,
             scrub: 0.75,
+            refreshPriority: 1,
             end: () => `+=${getMaxTranslateX() + 1300}`,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
