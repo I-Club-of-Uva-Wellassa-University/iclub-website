@@ -5,9 +5,123 @@ import "./TimelineSectionMobile.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const DEFAULT_TIMELINE_SECTIONS = [
+  {
+    key: "ongoing",
+    buttonLabel: "Ongoing Line",
+    badge: "ACTIVE CORE TRACK",
+    title: "Ongoing Projects",
+    items: [
+      {
+        id: "ong-1",
+        year: "2026",
+        type: "down",
+        localIdx: 1,
+        title: "Elle Challenge",
+        subtitle: "Fight for one Trophy",
+        highlight: "Clash of Elle",
+        description:
+          "Speed, power, and teamwork! An exciting Elle Challenge organized by Uva Wellassa University students.",
+        image: "/timeline/5.jpg",
+      },
+      {
+        id: "ong-2",
+        year: "2026",
+        type: "down",
+        localIdx: 2,
+        title: "Saruwath Dansala",
+        subtitle: "Sharing kindness on Poya day",
+        highlight: "Saruwath Dansala",
+        description:
+          "Organized by Uva Wellassa University students on this sacred Poya day",
+        image: "/timeline/3.jpg",
+      },
+    ],
+  },
+  {
+    key: "past",
+    buttonLabel: "Explore Past",
+    badge: "COMPLETED ARCHIVE",
+    title: "Past Projects Archive",
+    items: [
+      {
+        id: "past-1",
+        year: "2025",
+        type: "down",
+        localIdx: 1,
+        title: "Sip of Kindness",
+        subtitle: "Warmth of Kottamalli Dansala",
+        highlight: "Kottamalli Dansala",
+        description:
+          "A comforting Kottamalli Dansala organized by Uva Wellassa University students to share warmth and care.",
+        image: "/timeline/6.jpg",
+      },
+      {
+        id: "past-2",
+        year: "2025",
+        type: "down",
+        localIdx: 2,
+        title: "Akurata Rukulak 2022-2026",
+        subtitle: "Empowering children in need through education",
+        highlight: "Akurata Rukulak",
+        description:
+          "A charity project by Uva Wellassa University students to donate school supplies to children in need.",
+        image: "/timeline/1.jpg",
+      },
+    ],
+  },
+  {
+    key: "future",
+    buttonLabel: "Explore Future",
+    badge: "UPCOMING ROADMAP",
+    title: "Future Projects Roadmap",
+    items: [
+      {
+        id: "fut-1",
+        year: "2027",
+        type: "down",
+        localIdx: 1,
+        title: "Technology and Innovation Challenge",
+        subtitle: "Innovate. Build. Inspire",
+        highlight: "InnoSpark UWU",
+        description:
+          "A tech innovation competition by Uva Wellassa University students turning creative ideas into smart solutions.",
+        image: "/timeline/7.jpg",
+      },
+      {
+        id: "fut-2",
+        year: "2027",
+        type: "down",
+        localIdx: 2,
+        title: "Technology Career Fair",
+        subtitle: "Where Talent Meets Tech",
+        highlight: "TechBridge UWU",
+        description:
+          "A career fair connecting Uva Wellassa University students with leading tech companies and opportunities.",
+        image: "/timeline/9.jpg",
+      },
+      {
+        id: "fut-3",
+        year: "2027",
+        type: "down",
+        localIdx: 3,
+        title: "Aesthetic Program",
+        subtitle: "Colors of Art & Soul",
+        highlight: "KalaRasa UWU",
+        description:
+          "An aesthetic showcase by Uva Wellassa University students celebrating music, dance, drama, and creative arts.",
+        image: "/timeline/8.jpg",
+      },
+    ],
+  },
+];
+
 const GLITCH_CHARS = "!<>-_\\/[]{}=+*^?#01";
 
 export default function TimelineSectionMobile({ sections = [] }) {
+  const activeSections =
+    sections && sections.length > 0 ? sections : DEFAULT_TIMELINE_SECTIONS;
+
   const sectionRef = useRef(null);
   const glowLineRef = useRef(null);
   const groupRefs = useRef({});
@@ -33,7 +147,7 @@ export default function TimelineSectionMobile({ sections = [] }) {
 
   useLayoutEffect(() => {
     updateMobilePill();
-  }, [activeTab]);
+  }, [activeTab, activeSections]);
 
   useEffect(() => {
     window.addEventListener("resize", updateMobilePill);
@@ -41,7 +155,7 @@ export default function TimelineSectionMobile({ sections = [] }) {
   }, [activeTab]);
 
   useEffect(() => {
-    const secObj = sections.find((s) => s.key === activeTab);
+    const secObj = activeSections.find((s) => s.key === activeTab);
     const targetText = secObj ? secObj.title : "Ongoing Projects";
 
     setIsGlitching(true);
@@ -73,7 +187,7 @@ export default function TimelineSectionMobile({ sections = [] }) {
     });
 
     return () => tween.kill();
-  }, [activeTab, sections]);
+  }, [activeTab, activeSections]);
 
   useEffect(() => {
     const mm = gsap.matchMedia();
@@ -84,28 +198,28 @@ export default function TimelineSectionMobile({ sections = [] }) {
         if (glowLineRef.current) {
           gsap.fromTo(
             glowLineRef.current,
-            { height: "0%" },
+            { clipPath: "inset(0% 0% 100% 0% round 6px)" },
             {
-              height: "100%",
+              clipPath: "inset(0% 0% 0% 0% round 6px)",
               ease: "none",
               scrollTrigger: {
                 trigger: ".iclub-tlm-track",
-                start: "top 58%",
-                end: "bottom 75%",
-                scrub: 0.5,
+                start: "top 55%",
+                end: "bottom 55%",
+                scrub: 0.65,
               },
             }
           );
         }
 
-        sections.forEach((sec) => {
+        activeSections.forEach((sec) => {
           const groupEl = groupRefs.current[sec.key];
           if (!groupEl) return;
 
           ScrollTrigger.create({
             trigger: groupEl,
-            start: "top 52%",
-            end: "bottom 52%",
+            start: "top 56%",
+            end: "bottom 56%",
             onEnter: () => {
               if (activeTabRef.current !== sec.key) {
                 activeTabRef.current = sec.key;
@@ -133,22 +247,21 @@ export default function TimelineSectionMobile({ sections = [] }) {
           const tl = gsap.timeline({
             scrollTrigger: {
               trigger: item,
-              start: "top 82%",
-              end: "top 45%",
+              start: "top 58%",
               toggleActions: "play none none reverse",
             },
           });
 
           tl.to(dot, {
             scale: 1,
-            duration: 0.25,
+            duration: 0.22,
             ease: "back.out(2.5)",
           })
             .to(
               branch,
               {
                 scaleX: 1,
-                duration: 0.25,
+                duration: 0.24,
                 ease: "power2.out",
               },
               "-=0.1"
@@ -158,10 +271,10 @@ export default function TimelineSectionMobile({ sections = [] }) {
               {
                 opacity: 1,
                 x: 0,
-                duration: 0.3,
+                duration: 0.28,
                 ease: "power2.out",
               },
-              "-=0.15"
+              "-=0.14"
             )
             .to(
               mediaCard,
@@ -169,17 +282,17 @@ export default function TimelineSectionMobile({ sections = [] }) {
                 opacity: 1,
                 y: 0,
                 scale: 1,
-                duration: 0.4,
+                duration: 0.38,
                 ease: "back.out(1.5)",
               },
-              "-=0.2"
+              "-=0.18"
             )
             .to(
               connector,
               {
                 scaleY: 1,
                 opacity: 1,
-                duration: 0.25,
+                duration: 0.24,
                 ease: "power2.out",
               },
               "-=0.2"
@@ -190,7 +303,7 @@ export default function TimelineSectionMobile({ sections = [] }) {
                 opacity: 1,
                 y: 0,
                 scale: 1,
-                duration: 0.38,
+                duration: 0.36,
                 ease: "back.out(1.4)",
               },
               "-=0.15"
@@ -201,7 +314,7 @@ export default function TimelineSectionMobile({ sections = [] }) {
     );
 
     return () => mm.revert();
-  }, [sections]);
+  }, [activeSections]);
 
   const handleMobileTabClick = (key) => {
     setActiveTab(key);
@@ -219,13 +332,20 @@ export default function TimelineSectionMobile({ sections = [] }) {
     }
   };
 
+  const currentSecObj =
+    activeSections.find((s) => s.key === activeTab) || activeSections[0];
+
   return (
-    <section className="iclub-tlm-wrapper" ref={sectionRef}>
+    <section
+      className={`iclub-tlm-wrapper section-mood-${activeTab}`}
+      ref={sectionRef}
+    >
       <div className="iclub-tlm-sticky-hud">
         <div className="iclub-tlm-header">
           <div className="iclub-tlm-header-left">
             <div className="iclub-tlm-pill-badge">
-              <span className="iclub-tlm-dot"></span> TIMELINE
+              <span className={`iclub-tlm-dot dot-mood-${activeTab}`}></span>
+              <span>TIMELINE • {currentSecObj.badge}</span>
             </div>
             <h2
               className={`iclub-tlm-main-title ${
@@ -253,7 +373,7 @@ export default function TimelineSectionMobile({ sections = [] }) {
               width: `${pillStyle.width}px`,
             }}
           />
-          {sections.map((sec) => (
+          {activeSections.map((sec) => (
             <button
               key={sec.key}
               ref={(el) => (tabBtnRefs.current[sec.key] = el)}
@@ -273,7 +393,7 @@ export default function TimelineSectionMobile({ sections = [] }) {
         <div className="iclub-tlm-line-base"></div>
         <div className="iclub-tlm-line-glow" ref={glowLineRef}></div>
 
-        {sections.map((sec) => (
+        {activeSections.map((sec) => (
           <div
             key={sec.key}
             ref={(el) => (groupRefs.current[sec.key] = el)}
@@ -335,9 +455,16 @@ export default function TimelineSectionMobile({ sections = [] }) {
 
         <div className="iclub-tlm-end-node" onClick={scrollToContact}>
           <div className="iclub-tlm-end-dot"></div>
-          <div className="iclub-tlm-end-btn">
-            <span>SCROLL TO CONTACT</span>
-            <div className="iclub-tlm-arrow-icon">&#8595;</div>
+          <div className="iclub-tlm-end-wrap">
+            <img
+              src="/Logo/ilogo.png"
+              alt="iClub Logo"
+              className="iclub-tlm-end-logo"
+            />
+            <div className="iclub-tlm-end-btn">
+              <span>SCROLL TO Board</span>
+              <div className="iclub-tlm-arrow-icon">&#8595;</div>
+            </div>
           </div>
         </div>
       </div>
