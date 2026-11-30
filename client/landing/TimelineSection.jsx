@@ -326,14 +326,15 @@ export default function TimelineSection() {
 
         const milestoneEls = gsap.utils.toArray(".iclub-tl-milestone");
         const milestoneStates = milestoneEls.map((ms, index) => {
-          const dot = ms.querySelector(".iclub-tl-node-dot");
-          const branchLine = ms.querySelector(".iclub-tl-branch-path");
-          const circleRing = ms.querySelector(".iclub-tl-circle-ring");
-          const portal = ms.querySelector(".iclub-tl-portal-glow");
-          const yearText = ms.querySelector(".iclub-tl-year");
-          const popoutCard = ms.querySelector(".iclub-tl-popout-card");
-          const descConnector = ms.querySelector(".iclub-tl-desc-connector");
-          const descBox = ms.querySelector(".iclub-tl-desc-box");
+          const q = (sel) => ms.querySelector(sel) || document.createElement("div")
+          const dot = q(".iclub-tl-node-dot")
+          const branchLine = q(".iclub-tl-branch-path")
+          const circleRing = q(".iclub-tl-circle-ring")
+          const portal = q(".iclub-tl-portal-glow")
+          const yearText = q(".iclub-tl-year")
+          const popoutCard = q(".iclub-tl-popout-card")
+          const descConnector = q(".iclub-tl-desc-connector")
+          const descBox = q(".iclub-tl-desc-box")
 
           const popupTl = gsap.timeline({ paused: true });
 
@@ -404,10 +405,12 @@ export default function TimelineSection() {
             trigger: sectionRef.current,
             pin: true,
             scrub: 0.75,
+            refreshPriority: 1,
             end: () => `+=${getMaxTranslateX() + 1300}`,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
-              stInstanceRef.current = self;
+              if (!sectionRef.current || !trackRef.current) return
+              stInstanceRef.current = self
               const p = self.progress;
 
               if (bottomBarRef.current) {
@@ -463,6 +466,7 @@ export default function TimelineSection() {
               setActiveLocalIndex(currentLocalIdx);
 
               milestoneStates.forEach((item) => {
+                if (!item.el || !item.el.isConnected) return
                 const screenX = item.posX + currentTrackX;
                 if (screenX < 150) {
                   const fadeOutRatio = Math.max(0, (screenX + 120) / 270);
@@ -480,18 +484,24 @@ export default function TimelineSection() {
                 }
               });
 
-              if (p > 0.91 && loopLen > 0) {
-                const loopProgress = Math.min(1, (p - 0.91) / 0.09);
-                const drawOffset = loopLen * (1 - loopProgress);
-                gsap.set([endLoopPathRef.current, endLoopGlowRef.current], {
-                  strokeDashoffset: drawOffset,
-                });
-                if (endArrowRef.current) {
-                  gsap.set(endArrowRef.current, {
-                    opacity: loopProgress > 0.55 ? 1 : 0,
-                    y: loopProgress * 20,
-                    pointerEvents: loopProgress > 0.55 ? "auto" : "none",
-                  });
+              const loopEls = [endLoopPathRef.current, endLoopGlowRef.current].filter(Boolean)
+
+              if (loopEls.length === 2 && loopLen > 0) {
+                if (p > 0.91) {
+                  const loopProgress = Math.min(1, (p - 0.91) / 0.09)
+                  gsap.set(loopEls, { strokeDashoffset: loopLen * (1 - loopProgress) })
+                  if (endArrowRef.current) {
+                    gsap.set(endArrowRef.current, {
+                      opacity: loopProgress > 0.55 ? 1 : 0,
+                      y: loopProgress * 20,
+                      pointerEvents: loopProgress > 0.55 ? 'auto' : 'none',
+                    })
+                  }
+                } else {
+                  gsap.set(loopEls, { strokeDashoffset: loopLen })
+                  if (endArrowRef.current) {
+                    gsap.set(endArrowRef.current, { opacity: 0, y: 0, pointerEvents: 'none' })
+                  }
                 }
               } else if (loopLen > 0) {
                 gsap.set([endLoopPathRef.current, endLoopGlowRef.current], {

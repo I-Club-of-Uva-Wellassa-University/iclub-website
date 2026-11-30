@@ -9,12 +9,11 @@ gsap.registerPlugin(ScrollTrigger, useGSAP)
 const LEADERS = [
   { id: 'president', role: 'President', short: 'President', tag: 'Society' },
   { id: 'vp-tech', role: 'Vice President', short: 'VP · Technology', tag: 'Technology & Innovation' },
-  { id: 'vp-charity', role: 'Vice President', short: 'VP · Community', tag: 'Community Service & Charity' },
+  { id: 'vp-charity', role: 'Vice President', short: 'VP · Social', tag: 'Social & charity' },
   { id: 'secretary', role: 'Secretary', short: 'Secretary', tag: 'Society' },
   { id: 'senior-treasurer', role: 'Senior Treasurer', short: 'Senior Treasurer', tag: 'Academic staff' },
 ]
 
-const AVENUE_ROLES = ['Assistant Secretary', 'Treasurer', 'Project Coordinator', 'Editor']
 const CORE_ROLES = ['Web Master', 'Chief Editor', 'Media Coordinator']
 
 const TERMS = [
@@ -23,36 +22,49 @@ const TERMS = [
     label: 'Newly appointed',
     period: '2026/2027', 
     blurb: "Every executive is appointed at the Annual General Meeting. Meet the 2026 / 27 team, and the ones who built the way before us.",
+    // newly appointed: 7 per avenue, so 8 coordinators in total
+    avenueRoles: [
+      'Assistant Secretary', 'Treasurer',
+      'Project Coordinator', 'Project Coordinator', 'Project Coordinator', 'Project Coordinator',
+      'Editor',
+    ],
     leaders: {
-      president: 'Full Name',
-      'vp-tech': 'Full Name',
-      'vp-charity': 'Full Name',
-      secretary: 'Full Name',
-      'senior-treasurer': 'Full Name',
+      president: 'Mr. Sandalu Rubasinghe',
+      'vp-tech': 'Mr. Hasarel Himasara',
+      'vp-charity': 'Mr. Jasmitha Kaushalya',
+      secretary: 'Ms. Lihini Charika',
+      'senior-treasurer': 'Mr. V. Dishankan',
     },
     links: {}, 
-    tech: ['Full Name', 'Full Name', 'Full Name', 'Full Name'], 
-    charity: ['Full Name', 'Full Name', 'Full Name', 'Full Name'],
-    core: ['Full Name', 'Full Name', 'Full Name'],
-    committee: ['Full Name', 'Full Name', 'Full Name', 'Full Name', 'Full Name', 'Full Name'], 
+    tech: ['Ms. Saduni Imalsha', 'Mr. Indunil Prabhath Senavirathna', 'Mr. Nalin Sithara Sandaruwan', 'Mr. Isuru Mihiranga Withanage', 'Mr. Hansul Rahman', 'Mr. Madubashitha Jayasena', 'Mr. Gihara Warnakulasooriya'], 
+    charity: ['Ms. Chamodya Jayarathna', 'Mr. Lahiru Sandaruwan Rathnayake', 'Mr. Nimna Kshithija Premathilaka', 'Mr. Charith Kalhara', 'Mr. Ravindu Lankeshwara Perera', 'Ms. Sandithi Meegahawaththa', 'Mr. Madhawa Chamith Jayawickrama'],
+    core: ['Mr. Samitha Dilum', 'Mr. Kaveesha Dilshan Silva', 'Mr. Kavindu Sandeepa Amaranath'],
+    editorial: ['Mr. Anjula Pulasthi', 'Mr. Sahan Vimukthi Jayasena', 'Mr. G.H.G.S. Sathsara', 'Ms. K.A.D.K.G. Kalubovila', 'Mr. Ishan Thilina', 'Mr. Yasiru Kodikara Arachchi'],
+    committee: ['Mr. Dilshan Pramodya', 'Ms. Nethmi Kaveesha Nawarthana', 'Ms. Omalya Mapitigama', 'Ms. Triny Malsha', 'Mr. Dhanosha Pubudu', 'Mr. Nethsara Supun', 'Ms. Fathima Mansoora Muharrim', 'Mr. Kaveesha Avindu'], 
   },
   {
     id: 'former', 
     label: 'Former team',
     period: '2026',
     blurb: "The 2026 team served before them. They set up the foundations that this year's team now builds on.",
+    // former: 5 per avenue, so 4 coordinators in total
+    avenueRoles: ['Assistant Secretary', 'Treasurer', 'Project Coordinator', 'Project Coordinator', 'Editor'],
     leaders: {
-      president: 'Full Name',
-      'vp-tech': 'Full Name',
-      'vp-charity': 'Full Name',
-      secretary: 'Full Name',
-      'senior-treasurer': 'Full Name',
+      president: 'Mr. Sahan Panditharathana',
+      'vp-tech': 'Mr. Heshan Akila',
+      'vp-charity': 'Mr. Pathum Nimsara',
+      secretary: 'Ms. Nimasha Chathurangi',
+      'senior-treasurer': 'Mr. V. Dishankan',
     },
     links: {},
-    tech: ['Full Name', 'Full Name', 'Full Name', 'Full Name'],
-    charity: ['Full Name', 'Full Name', 'Full Name', 'Full Name'],
-    core: ['Full Name', 'Full Name', 'Full Name'],
-    committee: ['Full Name', 'Full Name', 'Full Name', 'Full Name', 'Full Name', 'Full Name'],
+    tech: ['Ms. Lihini Charika', 'Mr. Dilusha Lakshan', 'Ms. Imasha Vithana', 'Mr. Sandalu Rubasinghe', 'Mr. Kaveesha Dilshan'],
+    charity: ['Ms. Sehansa Minduli', 'Mr. Nimna Ksithija', 'Mr. Yasuru Dhanushka', 'Ms. Tharani Maduwanthi', 'Mr. W.S.M Senarathna'],
+    core: ['Mr. Dumindu Nethsara', 'Mr. Nalin Sithara', 'Mr. Thilina Kaushalya'],
+    editorial: ['Mr. Madhawa Jayawickrama', 'Mr. Chandika Kumarathunga', 'Mr. Chirath Rajitha', 'Mr. Prashan Mendis', 'Mr. Gihara Warnakulasooriya'],
+    committee: ['Mr. Jasmitha Kaushalya', 'Mr. Yasiru Kawmina', 'Mr. Rusiru Buddhin', 'Mr. Indunil Senarathna', 'Mr. Hithurshan Navaretnarasa', 'Mr. H H S Saranga'
+      , 'Mr. Kavindu Sandeepa', 'Mr. Nimesh Sithum', 'Mr. Janith Kumara', 'Mr. Shehan Rashmika', 'Ms. Shaboda Hansani', 'Mr. S.R.Samson', 'Ms .Imasha Dilshani', 
+      'Ms .Apurwa Wickramapala', 'Ms .Chamodya Jayarathna', 'Ms .Chamodi Sanjula', 'Ms .Yogarasa Kishanthini', 'Ms .Gimhani Malshika', 'Mr. Heshan Kavinda', 'Ms.Nimsara Prabodani'
+    ],
   },
 ]
 
@@ -90,11 +102,17 @@ const Count = ({ to }) => {
   return <span ref={ref}>0</span>
 }
 
-// one leader: a panel that opens on hover / tap
+const EXTS = ['jpg', 'jpeg', 'png']
+
 const Panel = ({ leader, name, link, termId, index, isActive, onActivate }) => {
-  const src = `/team/${termId}/${leader.id}.jpg`
+  const [extIdx, setExtIdx] = useState(0)
   const [failed, setFailed] = useState(false)
-  useEffect(() => setFailed(false), [src])
+  const src = `/team/${termId}/${leader.id}.${EXTS[extIdx]}`
+  
+  useEffect(() => {
+    setExtIdx(0)
+    setFailed(false)
+  }, [termId, leader.id])
 
   return (
     <article
@@ -120,7 +138,9 @@ const Panel = ({ leader, name, link, termId, index, isActive, onActivate }) => {
           alt=""
           loading="lazy"
           decoding="async"
-          onError={() => setFailed(true)}
+          onError={() =>
+            extIdx < EXTS.length - 1 ? setExtIdx(extIdx + 1) : setFailed(true)
+          }
           className={`absolute inset-0 h-full w-full object-cover object-top transition-[filter,transform] duration-700 ${
             isActive ? 'scale-100 grayscale-0' : 'scale-110 grayscale'
           }`}
@@ -207,15 +227,28 @@ const Team = () => {
   const [termId, setTermId] = useState(TERMS[0].id)
   const [active, setActive] = useState(0)
 
+  useEffect(() => {
+    const t = setTimeout(() => ScrollTrigger.refresh(), 1000)
+    return () => clearTimeout(t)
+  }, [])
+
   const term = TERMS.find((t) => t.id === termId)
   const termIndex = TERMS.findIndex((t) => t.id === termId)
 
+  const pairs = (names, roles) => names.map((name, i) => ({ role: roles[i] ?? 'Member', name }))
+
+  const coreRows = pairs(term.core, CORE_ROLES)
+
   const groups = [
-    { title: 'Technology & Innovation', rows: AVENUE_ROLES.map((role, i) => ({ role, name: term.tech[i] })) },
-    { title: 'Community Service & Charity', rows: AVENUE_ROLES.map((role, i) => ({ role, name: term.charity[i] })) },
-    { title: 'Core team', rows: CORE_ROLES.map((role, i) => ({ role, name: term.core[i] })) },
+    { title: 'Technology & Innovation', rows: pairs(term.tech, term.avenueRoles) },
+    { title: 'Social & Charity', rows: pairs(term.charity, term.avenueRoles) },
   ]
-  const total = LEADERS.length + groups.reduce((n, g) => n + g.rows.length, 0) + term.committee.length
+  const total =
+  LEADERS.length +
+  coreRows.length +
+  groups.reduce((n, g) => n + g.rows.length, 0) +
+  term.editorial.length +
+  term.committee.length
 
   // switching teams: fade out, swap the data, fade back in
   const switchTerm = (id) => {
@@ -271,17 +304,17 @@ const Team = () => {
       mm.add('(prefers-reduced-motion: no-preference)', () => {
         gsap.fromTo(
           '.t-label',
-          { y: 20, opacity: 0 },
+          { y: 20, opacity: 0, immediateRender: false },
           { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.t-label', start: 'top 88%' } },
         )
         gsap.fromTo(
           '.t-line',
-          { yPercent: 110 },
+          { yPercent: 110, immediateRender: false },
           { yPercent: 0, duration: 1, ease: 'power4.out', stagger: 0.12, scrollTrigger: { trigger: '.t-heading', start: 'top 80%' } },
         )
         gsap.fromTo(
           '.t-controls',
-          { y: 30, opacity: 0 },
+          { y: 30, opacity: 0, immediateRender: false },
           {
             y: 0,
             opacity: 1,
@@ -420,21 +453,43 @@ const Team = () => {
           ))}
         </div>
 
-        {/* everyone else */}
         <div className="swap-lower mt-24">
           <p className="text-sm font-medium uppercase tracking-[0.3em] text-aqua-400">Executive committee</p>
 
-          <div className="t-lower mt-6 grid gap-12 md:grid-cols-3">
+          <div className="t-group mt-6">
+            <h4 className="mb-4 text-lg font-semibold text-white">Core team</h4>
+            <ul className="grid border-t border-white/10 md:grid-cols-3 md:gap-x-12">
+              {coreRows.map((r, i) => (
+                <Row key={`${r.role}-${i}`} role={r.role} name={r.name} />
+              ))}
+            </ul>
+          </div>
+
+          <div className="t-lower mt-16 grid gap-12 md:grid-cols-2">
             {groups.map((g) => (
               <div key={g.title} className="t-group">
                 <h4 className="mb-4 text-lg font-semibold text-white">{g.title}</h4>
                 <ul className="border-t border-white/10">
-                  {g.rows.map((r) => (
-                    <Row key={r.role} role={r.role} name={r.name} />
+                  {g.rows.map((r, i) => (
+                    <Row key={`${r.role}-${i}`} role={r.role} name={r.name} />
                   ))}
                 </ul>
               </div>
             ))}
+          </div>
+
+          <div className="t-group mt-16">
+            <h4 className="text-lg font-semibold text-white">Editorial team</h4>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {term.editorial.map((name, i) => (
+                <li
+                  key={`${name}-${i}`}
+                  className="rounded-full border border-white/15 px-4 py-2 text-sm text-white/80 transition-colors duration-300 hover:border-aqua-400 hover:bg-aqua-400 hover:text-sky-950"
+                >
+                  {name}
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="t-group mt-16">

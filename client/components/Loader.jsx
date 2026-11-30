@@ -78,15 +78,17 @@ const Loader = () => {
     let tl = null
 
     const render = (v) => {
-      bar.current.style.transform = `scaleX(${v / 100})`
-      p.style.strokeDashoffset = `${LEN * (1 - Math.min(1, v / 80))}`
-      p.style.fillOpacity = `${smooth(70, 100, v)}`
-      glow.current.style.opacity = `${0.25 + (v / 100) * 0.75}`
+      if (bar.current) bar.current.style.transform = `scaleX(${v / 100})`
+      if (p) {
+        p.style.strokeDashoffset = `${LEN * (1 - Math.min(1, v / 80))}`
+        p.style.fillOpacity = `${smooth(70, 100, v)}`
+      }
+      if (glow.current) glow.current.style.opacity = `${0.25 + (v / 100) * 0.75}`
     }
 
     const exit = () => {
+      if (!root.current) return
       exiting = true
-      root.current.style.pointerEvents = 'none'
       const ui = root.current.querySelectorAll('.ld-ui')
       const mark = root.current.querySelector('.ld-mark')
 
