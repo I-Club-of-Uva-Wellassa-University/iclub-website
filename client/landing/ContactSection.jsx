@@ -70,6 +70,8 @@ const SOCIAL_CHANNELS = [
   },
 ];
 
+const DEVELOPERS = ['Mr. Prashasthi Malith', 'Mr. Kavindu Sandeepa', 'Mr. Thilina']
+
 export default function ContactSection() {
   const sectionRef = useRef(null);
   const canvasRef = useRef(null);
@@ -686,6 +688,15 @@ export default function ContactSection() {
                 </li>
               </ul>
             </div>
+          </div>
+
+          <div className="iclub-ft-dev-row">
+            <span className="iclub-ft-dev-label">DEVELOPED BY</span>
+            <ul className="iclub-ft-dev-list">
+              {DEVELOPERS.map((name) => (
+                <li key={name}>{name}</li>
+              ))}
+            </ul>
           </div>
 
           <div className="iclub-ft-divider"></div>

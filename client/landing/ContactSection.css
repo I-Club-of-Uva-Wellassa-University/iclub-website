@@ -1202,6 +1202,46 @@
   transform: translateX(4px);
 }
 
+.iclub-ft-dev-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 40px;
+  margin-bottom: 28px;
+}
+
+.iclub-ft-dev-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: #5fd4f0; /* same aqua as the rest of the site */
+}
+
+.iclub-ft-dev-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.iclub-ft-dev-list li {
+  padding: 6px 14px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  transition: all 0.3s ease;
+}
+
+.iclub-ft-dev-list li:hover {
+  color: #082f49;
+  background: #5fd4f0;
+  border-color: #5fd4f0;
+}
+
 /* Horizontal Divider */
 .iclub-ft-divider {
   width: 100%;

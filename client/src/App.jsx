@@ -2,7 +2,6 @@ import React, { Suspense, lazy, useCallback, useEffect, useState } from 'react'
 import useLaunch from './lib/useLaunch'
 import ComingSoon from './pages/ComingSoon'
 
-// the real website and the admin panel are only downloaded when they are needed
 const Site = lazy(() => import('./Site'))
 const Admin = lazy(() => import('./pages/Admin'))
 
@@ -33,7 +32,6 @@ const Public = () => {
   const done = useCallback(() => setRevealed(true), [])
   const live = PREVIEW || status === 'live'
 
-  // already launched when they arrived, or the teaser has finished its "live" moment
   if (live && (PREVIEW || !sawTeaser || revealed)) {
     return (
       <Suspense fallback={<Splash />}>
