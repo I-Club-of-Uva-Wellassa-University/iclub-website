@@ -1,0 +1,46 @@
+[debug] [2026-12-09T17:25:01.275Z] ----------------------------------------------------------------------
+[debug] [2026-12-09T17:25:01.278Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\CHAMA COMPUTERS\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js init hosting
+[debug] [2026-12-09T17:25:01.279Z] CLI Version:   15.38.1
+[debug] [2026-12-09T17:25:01.279Z] Platform:      win32
+[debug] [2026-12-09T17:25:01.279Z] Node Version:  v22.17.0
+[debug] [2026-12-09T17:25:01.279Z] Detected Agent: unknown
+[debug] [2026-12-09T17:25:01.279Z] Time:          Wed Dec 09 2026 22:55:01 GMT+0530 (India Standard Time)
+[debug] [2026-12-09T17:25:01.279Z] ----------------------------------------------------------------------
+[debug] 
+[info] 
+     ######## #### ########  ######## ########     ###     ######  ########
+     ##        ##  ##     ## ##       ##     ##  ##   ##  ##       ##
+     ######    ##  ########  ######   ########  #########  ######  ######
+     ##        ##  ##    ##  ##       ##     ## ##     ##       ## ##
+     ##       #### ##     ## ######## ########  ##     ##  ######  ########
+
+You're about to initialize a Firebase project in this directory:
+
+  C:\Users\CHAMA COMPUTERS\WebstormProjects\iclub-website
+
+[info] 
+=== Project Setup
+[info] 
+[info] First, let's associate this project directory with a Firebase project.
+[info] You can create multiple project aliases by running firebase use --add, 
+[info] 
+[debug] [2026-12-09T17:25:23.836Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-09T17:25:23.837Z] > authorizing via signed-in user (iclubuwu.yt@gmail.com)
+[debug] [2026-12-09T17:25:23.863Z] Checked if tokens are valid: true, expires at: 1796839250072
+[debug] [2026-12-09T17:25:23.863Z] Checked if tokens are valid: true, expires at: 1796839250072
+[debug] [2026-12-09T17:25:23.864Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/iclub-uwu [none]
+[debug] [2026-12-09T17:25:24.562Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/iclub-uwu 200
+[debug] [2026-12-09T17:25:24.562Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/iclub-uwu {"projectId":"iclub-uwu","projectNumber":"637892676464","displayName":"iclub-uwu","name":"projects/iclub-uwu","resources":{"hostingSite":"iclub-uwu"},"state":"ACTIVE","labels":{"firebase":"enabled"},"etag":"1_95297bcf-6a50-4d6a-9b3e-a9d38f77639b"}
+[info] i  Using project iclub-uwu (iclub-uwu) . 
+[info] 
+=== Hosting Setup
+[debug] [2026-12-09T17:25:24.596Z] Checked if tokens are valid: true, expires at: 1796839250072
+[debug] [2026-12-09T17:25:24.597Z] Checked if tokens are valid: true, expires at: 1796839250072
+[debug] [2026-12-09T17:25:24.597Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/iclub-uwu [none]
+[debug] [2026-12-09T17:25:25.175Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/iclub-uwu 200
+[debug] [2026-12-09T17:25:25.176Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/iclub-uwu {"projectId":"iclub-uwu","projectNumber":"637892676464","displayName":"iclub-uwu","name":"projects/iclub-uwu","resources":{"hostingSite":"iclub-uwu"},"state":"ACTIVE","labels":{"firebase":"enabled"},"etag":"1_95297bcf-6a50-4d6a-9b3e-a9d38f77639b"}
+[info] 
+[info] Your public directory is the folder (relative to your project directory) that
+[info] will contain Hosting assets to be uploaded with firebase deploy. If you
+[info] have a build process for your assets, use your build's output directory.
+[info] 
