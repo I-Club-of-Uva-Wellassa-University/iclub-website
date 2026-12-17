@@ -4,6 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "@fontsource-variable/geist";
 import "./ContactSection.css";
 import { lenis } from "../src/components/SmoothScroll";
+import RegisterLink from "../src/components/RegisterLink";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -667,7 +668,7 @@ export default function ContactSection() {
               <h4>Quick Links & Portal</h4>
               <ul>
                 <li>
-                  <a href="#register">Member Registration</a>
+                  <RegisterLink>Member Registration</RegisterLink>
                 </li>
                 <li>
                   <a href="#timeline">Project Roadmap & Archive</a>

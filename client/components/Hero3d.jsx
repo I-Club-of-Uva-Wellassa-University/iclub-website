@@ -306,7 +306,7 @@ function Scene({ mouse, reduce }) {
   )
 }
 
-const Hero3D = () => {
+const Hero3D = ({ paused: forcePaused = false }) => {
   const mouse = useRef({ x: 0, y: 0 })
   const [paused, setPaused] = useState(false)
   const reduce = useMemo(
@@ -341,7 +341,7 @@ const Hero3D = () => {
         dpr={[1, 1.5]}
         camera={{ position: [0, 0, 10], fov: 35 }}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
-        frameloop={paused ? 'never' : reduce ? 'demand' : 'always'}
+        frameloop={paused || forcePaused ? 'never' : reduce ? 'demand' : 'always'}
         style={{ pointerEvents: 'none' }}
       >
         <Scene mouse={mouse} reduce={reduce} />

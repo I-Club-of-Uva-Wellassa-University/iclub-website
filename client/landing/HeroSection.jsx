@@ -5,6 +5,7 @@ import { useGSAP } from '@gsap/react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Hero3D from '../components/Hero3d'
 import SplashCursor from '@/components/SplashCursor'
+import RegisterLink from '@/components/RegisterLink'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
@@ -309,15 +310,12 @@ const HeroSection = () => {
 
           <div className="pointer-events-auto mt-7 flex flex-wrap items-center justify-center gap-4 md:mt-9">
             <div className="magnet -m-3 p-3">
-              <a
-                  href="https://forms.gle/VLxmnQdqjeVxePoq9"
-                  target="_blank"
-                  rel="noopener noreferrer"
+              <RegisterLink
                   className="hero-cta group flex h-12 items-center gap-2 rounded-full bg-night-900 px-7 font-medium text-white shadow-lg shadow-night-900/20 transition-[background-color,border-color,box-shadow,scale] duration-300 hover:scale-105 hover:bg-night-800"
               >
                 Register
                 <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-1" />
-              </a>
+              </RegisterLink>
             </div>
             <div className="magnet -m-3 p-3">
               <a
