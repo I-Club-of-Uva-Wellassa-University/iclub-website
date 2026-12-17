@@ -16,19 +16,9 @@ import {
 
 export { STUDY_YEARS, normalizeEnrollment }
 
-// Temporary UI preview toggle so the dashboard opens without signing in first.
-// Set to `false` when testing login-first gating or wiring real Firebase Auth.
-const DEV_BYPASS_AUTH = true
-
-const PREVIEW_ADMIN_USER = {
-  uid: 'uid-admin-preview',
-  email: 'admin@iclub.uwu.ac.lk',
-  displayName: 'iClub Admin',
-}
-
 let registrationsStore = createInitialRegistrations()
-let currentUser = DEV_BYPASS_AUTH ? PREVIEW_ADMIN_USER : null
-let currentIsAdmin = DEV_BYPASS_AUTH
+let currentUser = null
+let currentIsAdmin = false
 const authListeners = new Set()
 
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
