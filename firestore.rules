@@ -1,0 +1,66 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function validRegistration(id) {
+      let d = request.resource.data;
+      return d.keys().hasAll([
+          'fullName', 'enrollmentNo', 'enrollmentKey',
+          'studyYear', 'whatsapp', 'status', 'createdAt'
+        ])
+        && d.keys().hasOnly([
+          'fullName', 'enrollmentNo', 'enrollmentKey',
+          'studyYear', 'whatsapp', 'status', 'createdAt'
+        ])
+        && d.fullName is string && d.fullName.size() >= 3 && d.fullName.size() <= 100
+        && d.enrollmentNo is string && d.enrollmentNo.size() >= 3 && d.enrollmentNo.size() <= 30
+        && d.enrollmentKey is string && d.enrollmentKey == id && d.enrollmentKey.size() >= 3 && d.enrollmentKey.size() <= 30
+        && d.studyYear is int && d.studyYear >= 1 && d.studyYear <= 4
+        && d.whatsapp is string && d.whatsapp.matches('^\\+?[0-9]{9,15}$')
+        && d.status == 'pending'
+        && d.createdAt == request.time;
+    }
+
+    function validReceipt(id) {
+      let d = request.resource.data;
+      return d.keys().hasAll(['enrollmentKey', 'image', 'createdAt'])
+        && d.keys().hasOnly(['enrollmentKey', 'image', 'createdAt'])
+        && d.enrollmentKey is string && d.enrollmentKey == id
+        && d.image is string
+        && d.image.size() > 23
+        && d.image.size() <= 450000
+        && d.image.matches('^data:image/jpeg;base64,[A-Za-z0-9+/=]+$')
+        && d.createdAt == request.time
+        && !exists(/databases/$(database)/documents/registrations/$(id))
+        && existsAfter(/databases/$(database)/documents/registrations/$(id));
+    }
+
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+
+    match /registrations/{id} {
+      allow create: if validRegistration(id);
+      allow get, list: if isAdmin();
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['status', 'reviewedAt', 'reviewedBy'])
+        && request.resource.data.status in ['pending', 'accepted'];
+      allow delete: if isAdmin();
+    }
+
+    match /receipts/{id} {
+      allow create: if validReceipt(id);
+      allow get: if isAdmin();
+      allow list: if false;
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+  }
+}
