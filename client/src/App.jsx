@@ -1,5 +1,5 @@
 import { Suspense, lazy } from 'react'
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom' //imports
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom' //imports to app
 
 const Site = lazy(() => import('./Site'))
 const Register = lazy(() => import('./pages/Register'))
