@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { CheckCircle2, Clock, RefreshCw, Users } from 'lucide-react'
+import { CheckCircle2, Clock, Download, RefreshCw, Users } from 'lucide-react'
 import ConfirmDialog from '../../components/ConfirmDialog'
 import PageHeader from '../../components/PageHeader'
 import Filters from './Filters'
@@ -22,6 +22,8 @@ export default function RegistrationsModule() {
     accept,
     remove,
     fetchReceipt,
+    exportCsv,
+    exportingCsv,
     acceptingKeys,
     removingKey,
     pagination,
@@ -53,15 +55,26 @@ export default function RegistrationsModule() {
         title="Student Registrations"
         description="Review incoming iClub membership applications, inspect uploaded bank receipts, and approve verified payments."
         actions={
-          <button
-            type="button"
-            onClick={retry}
-            disabled={loading}
-            className="inline-flex items-center gap-2 rounded-xl border border-sky-900/15 bg-[#EDF4FA] px-3.5 py-2 text-xs font-medium text-sky-950 shadow-xs transition-colors hover:border-sky-700/35 hover:bg-[#E1EDF7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-700 disabled:opacity-50"
-          >
-            <RefreshCw size={14} className={loading ? 'animate-spin' : ''} aria-hidden="true" />
-            Refresh
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={exportCsv}
+              disabled={exportingCsv}
+              className="inline-flex items-center gap-2 rounded-xl border border-sky-900/15 bg-[#EDF4FA] px-3.5 py-2 text-xs font-medium text-sky-950 shadow-xs transition-colors hover:border-sky-700/35 hover:bg-[#E1EDF7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-700 disabled:opacity-50"
+            >
+              <Download size={14} aria-hidden="true" />
+              {exportingCsv ? 'Exporting…' : 'Export CSV'}
+            </button>
+            <button
+              type="button"
+              onClick={retry}
+              disabled={loading}
+              className="inline-flex items-center gap-2 rounded-xl border border-sky-900/15 bg-[#EDF4FA] px-3.5 py-2 text-xs font-medium text-sky-950 shadow-xs transition-colors hover:border-sky-700/35 hover:bg-[#E1EDF7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-700 disabled:opacity-50"
+            >
+              <RefreshCw size={14} className={loading ? 'animate-spin' : ''} aria-hidden="true" />
+              Refresh
+            </button>
+          </div>
         }
       />
 

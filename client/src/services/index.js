@@ -4,6 +4,7 @@ export {
   adminSignOut,
   onAdminChange,
   listRegistrations,
+  getRegistrationCounts,
   getReceipt,
   acceptRegistration,
   removeRegistration,

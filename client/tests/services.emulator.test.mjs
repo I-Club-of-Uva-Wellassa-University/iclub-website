@@ -8,6 +8,7 @@ import {
   adminSignIn,
   adminSignOut,
   getReceipt,
+  getRegistrationCounts,
   listRegistrations,
   removeRegistration,
   submitRegistration,
@@ -119,7 +120,13 @@ test('Service layer end-to-end integration against Firebase Emulators', async (t
   assert.equal(adminUser.uid, adminCred.user.uid)
   assert.equal(adminUser.email, 'service-admin@example.com')
 
-  // 6. List registrations with pagination & filters
+  // 6. List registrations with 'all' filters, pagination & search
+  const countsBefore = await getRegistrationCounts()
+  assert.deepEqual(countsBefore, { total: 2, pending: 2, accepted: 0 })
+
+  const allList = await listRegistrations({ studyYear: 'all', status: 'all', cursor: null })
+  assert.equal(allList.items.length, 2)
+
   const page1 = await listRegistrations({ pageSize: 1 })
   assert.equal(page1.items.length, 1)
   assert.ok(page1.nextCursor)
@@ -141,8 +148,17 @@ test('Service layer end-to-end integration against Firebase Emulators', async (t
   const receipt = await getReceipt('UWU/CST/22/001')
   assert.equal(receipt, VALID_JPEG)
 
-  // 8. Accept registration
-  await acceptRegistration('UWU-CST-22-001')
+  // 8. Accept registration returns full plain registration object
+  const acceptedRow = await acceptRegistration('UWU-CST-22-001')
+  assert.equal(acceptedRow.ok, true)
+  assert.equal(acceptedRow.fullName, 'Kasun Perera')
+  assert.equal(acceptedRow.status, 'accepted')
+  assert.equal(acceptedRow.reviewedBy, adminCred.user.uid)
+  assert.ok(acceptedRow.reviewedAt)
+
+  const countsAfterAccept = await getRegistrationCounts()
+  assert.deepEqual(countsAfterAccept, { total: 2, pending: 1, accepted: 1 })
+
   const acceptedList = await listRegistrations({ status: 'accepted' })
   assert.equal(acceptedList.items.length, 1)
   assert.equal(acceptedList.items[0].reviewedBy, adminCred.user.uid)

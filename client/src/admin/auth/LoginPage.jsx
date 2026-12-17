@@ -12,6 +12,9 @@ const COOLDOWN_SECONDS = 15
 
 function mapAuthError(err) {
   const code = err?.code || ''
+  if (code === 'not-admin') {
+    return 'This account does not have admin access.'
+  }
   if (
     code === 'auth/invalid-credential' ||
     code === 'auth/wrong-password' ||

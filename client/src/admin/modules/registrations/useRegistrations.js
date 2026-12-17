@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useDebounce } from '../../hooks/useDebounce'
 import { useToast } from '../../hooks/useToast'
-import { PAGE_SIZE } from '../../services/mockData'
 import {
+  PAGE_SIZE,
   acceptRegistration,
+  exportRegistrationsCsv,
   getReceipt,
   getRegistrationCounts,
   listRegistrations,
@@ -19,7 +20,7 @@ export function useRegistrations() {
   const debouncedSearch = useDebounce(search, 300)
 
   // Cursor stack enables cursor-based Next / Previous pagination.
-  const [cursorStack, setCursorStack] = useState([0])
+  const [cursorStack, setCursorStack] = useState([null])
   const [reloadTick, setReloadTick] = useState(0)
 
   const currentCursor = cursorStack[cursorStack.length - 1]
@@ -41,7 +42,7 @@ export function useRegistrations() {
     key: null,
     items: [],
     nextCursor: null,
-    total: 0,
+    total: null,
     error: null,
   })
 
@@ -70,7 +71,7 @@ export function useRegistrations() {
           key: queryKey,
           items: res.items,
           nextCursor: res.nextCursor,
-          total: res.total,
+          total: typeof res.total === 'number' ? res.total : null,
           error: null,
         })
       })
@@ -104,24 +105,24 @@ export function useRegistrations() {
 
   const setStudyYear = useCallback((nextYear) => {
     setStudyYearState(nextYear)
-    setCursorStack([0])
+    setCursorStack([null])
   }, [])
 
   const setStatus = useCallback((nextStatus) => {
     setStatusState(nextStatus)
-    setCursorStack([0])
+    setCursorStack([null])
   }, [])
 
   const setSearch = useCallback((nextSearch) => {
     setSearchState(nextSearch)
-    setCursorStack([0])
+    setCursorStack([null])
   }, [])
 
   const clearFilters = useCallback(() => {
     setStudyYearState('all')
     setStatusState('all')
     setSearchState('')
-    setCursorStack([0])
+    setCursorStack([null])
   }, [])
 
   const retry = useCallback(() => {
@@ -225,7 +226,7 @@ export function useRegistrations() {
         setListState((prev) => ({
           ...prev,
           items: prev.items.filter((item) => item.enrollmentKey !== enrollmentKey),
-          total: Math.max(0, prev.total - 1),
+          total: typeof prev.total === 'number' ? Math.max(0, prev.total - 1) : null,
         }))
         setCounts((prev) =>
           typeof prev.total === 'number'
@@ -266,6 +267,29 @@ export function useRegistrations() {
     return getReceipt(enrollmentKey)
   }, [])
 
+  const [exportingCsv, setExportingCsv] = useState(false)
+
+  const exportCsv = useCallback(async () => {
+    if (exportingCsv) return
+    setExportingCsv(true)
+    try {
+      const { count } = await exportRegistrationsCsv({ studyYear, status })
+      notify({
+        type: 'success',
+        title: 'CSV exported',
+        message: `Downloaded ${count} registration${count === 1 ? '' : 's'}.`,
+      })
+    } catch (err) {
+      notify({
+        type: 'error',
+        title: 'Export failed',
+        message: err?.message || 'Could not export registrations.',
+      })
+    } finally {
+      setExportingCsv(false)
+    }
+  }, [exportingCsv, studyYear, status, notify])
+
   const loading = listState.key !== queryKey
   const hasActiveFilters =
     studyYear !== 'all' || status !== 'all' || search.trim().length > 0
@@ -293,6 +317,8 @@ export function useRegistrations() {
     accept,
     remove,
     fetchReceipt,
+    exportCsv,
+    exportingCsv,
     acceptingKeys,
     removingKey,
     pagination: {

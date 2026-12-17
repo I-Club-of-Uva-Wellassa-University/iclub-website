@@ -7,6 +7,7 @@ import {
   Timestamp,
   collection,
   doc,
+  getCountFromServer,
   getDoc,
   getDocs,
   limit,
@@ -126,11 +127,19 @@ export async function listRegistrations({
   const safePageSize = Number.isInteger(pageSize) && pageSize > 0 ? Math.min(pageSize, 100) : DEFAULT_PAGE_SIZE
   const constraints = []
 
-  if (studyYear !== undefined && studyYear !== null && studyYear !== '') {
-    constraints.push(where('studyYear', '==', Number(studyYear)))
+  if (
+    studyYear !== undefined &&
+    studyYear !== null &&
+    studyYear !== '' &&
+    studyYear !== 'all'
+  ) {
+    const parsedYear = Number(studyYear)
+    if (Number.isInteger(parsedYear)) {
+      constraints.push(where('studyYear', '==', parsedYear))
+    }
   }
 
-  if (status) {
+  if (status && status !== 'all') {
     constraints.push(where('status', '==', status))
   }
 
@@ -177,6 +186,25 @@ export async function listRegistrations({
 }
 
 /**
+ * Fetch summary counts (total, pending, accepted) using server-side aggregation
+ * without downloading registration documents.
+ */
+export async function getRegistrationCounts() {
+  const registrationsRef = collection(db, 'registrations')
+  const [totalSnap, pendingSnap, acceptedSnap] = await Promise.all([
+    getCountFromServer(registrationsRef),
+    getCountFromServer(query(registrationsRef, where('status', '==', 'pending'))),
+    getCountFromServer(query(registrationsRef, where('status', '==', 'accepted'))),
+  ])
+
+  return {
+    total: totalSnap.data().count,
+    pending: pendingSnap.data().count,
+    accepted: acceptedSnap.data().count,
+  }
+}
+
+/**
  * Fetch the receipt data URL string for a given enrollment key.
  * Returns the data URL string, or null if not found.
  */
@@ -205,13 +233,19 @@ export async function acceptRegistration(enrollmentKey) {
     throw createAdminError('unauthenticated', 'Admin sign-in is required.')
   }
 
-  await updateDoc(doc(db, 'registrations', key), {
+  const regRef = doc(db, 'registrations', key)
+
+  await updateDoc(regRef, {
     status: 'accepted',
     reviewedAt: serverTimestamp(),
     reviewedBy: currentUser.uid,
   })
 
-  return { ok: true }
+  const updatedSnap = await getDoc(regRef)
+  return {
+    ok: true,
+    ...(updatedSnap.exists() ? toPlainRegistration(updatedSnap) : { enrollmentKey: key, status: 'accepted' }),
+  }
 }
 
 /**
