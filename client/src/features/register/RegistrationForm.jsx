@@ -224,10 +224,10 @@ const RegistrationForm = ({ onSuccess, onBusyChange }) => {
               If you haven't paid the annual membership fee, please transfer the
               payment to:
             </p>
-
+            {/*payment*/}
             <div className="mt-2 space-y-1">
               <p>Account Number: 94472206</p>
-              <p>Account Name: Armls Rathnayake</p>
+              <p>Account Name: ARMLS Rathnayake</p>
               <p>Bank: Bank of Ceylon (BOC)</p>
             </div>
 
