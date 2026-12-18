@@ -1,5 +1,17 @@
 .DS_Store
 
+node_modules/
+client/dist/
+
+.env
+.env.*
+!.env.example
+
 .firebase/
-firebase-debug.log
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
 .idea/
+
+*serviceAccount*.json
+*firebase-adminsdk*.json

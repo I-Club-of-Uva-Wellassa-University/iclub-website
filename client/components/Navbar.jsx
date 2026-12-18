@@ -1,4 +1,5 @@
 import { lenis } from '../src/components/SmoothScroll'
+import RegisterLink from '../src/components/RegisterLink'
 import { X, Menu } from 'lucide-react'
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
@@ -163,15 +164,12 @@ const Navbar = () => {
           ))}
         </ul>
 
-        <a
-          href='https://forms.gle/VLxmnQdqjeVxePoq9'
-          target='_blank'
-          rel='noopener noreferrer'
+        <RegisterLink
           className='group relative hidden h-12 items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-cyan-100 to-cyan-300 px-7 text-[16px] font-medium text-ink shadow-lg shadow-cyan-300/10 transition-all duration-300 hover:scale-105 hover:shadow-cyan-300/30 md:flex'
         >
           <span className='absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/70 to-transparent transition-transform duration-700 group-hover:translate-x-full' />
           <span className='relative'>Register</span>
-        </a>
+        </RegisterLink>
 
         <button
           onClick={() => setOpen(!open)}
@@ -211,10 +209,7 @@ const Navbar = () => {
           ))}
         </ul>
 
-        <a
-          href='https://forms.gle/VLxmnQdqjeVxePoq9'
-          target='_blank'
-          rel='noopener noreferrer'
+        <RegisterLink
           tabIndex={open ? 0 : -1}
           onClick={() => setOpen(false)}
           style={{ transitionDelay: open ? '700ms' : '0ms' }}
@@ -223,7 +218,7 @@ const Navbar = () => {
           }`}
         >
           Register
-        </a>
+        </RegisterLink>
       </div>
     </nav>
   )
