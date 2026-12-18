@@ -227,7 +227,7 @@ const RegistrationForm = ({ onSuccess, onBusyChange }) => {
 
             <div className="mt-2 space-y-1">
               <p>Account Number: 94472206</p>
-              <p>Account Name: Armls Rathnayake</p>
+              <p>Account Name: ARMLS Rathnayake</p>
               <p>Bank: Bank of Ceylon (BOC)</p>
             </div>
 
