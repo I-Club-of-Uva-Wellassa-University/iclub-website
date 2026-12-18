@@ -4,6 +4,7 @@ import { useToast } from '../../hooks/useToast'
 import {
   PAGE_SIZE,
   acceptRegistration,
+  exportMembersBackupCsv,
   exportRegistrationsCsv,
   getReceipt,
   getRegistrationCounts,
@@ -268,6 +269,7 @@ export function useRegistrations() {
   }, [])
 
   const [exportingCsv, setExportingCsv] = useState(false)
+  const [exportingBackup, setExportingBackup] = useState(false)
 
   const exportCsv = useCallback(async () => {
     if (exportingCsv) return
@@ -289,6 +291,27 @@ export function useRegistrations() {
       setExportingCsv(false)
     }
   }, [exportingCsv, studyYear, status, notify])
+
+  const exportMembersBackup = useCallback(async () => {
+    if (exportingBackup) return
+    setExportingBackup(true)
+    try {
+      const { count } = await exportMembersBackupCsv()
+      notify({
+        type: 'success',
+        title: 'Member backup downloaded',
+        message: `Backed up ${count} approved member${count === 1 ? '' : 's'}.`,
+      })
+    } catch (err) {
+      notify({
+        type: 'error',
+        title: 'Backup failed',
+        message: err?.message || 'Could not download member backup.',
+      })
+    } finally {
+      setExportingBackup(false)
+    }
+  }, [exportingBackup, notify])
 
   const loading = listState.key !== queryKey
   const hasActiveFilters =
@@ -319,6 +342,8 @@ export function useRegistrations() {
     fetchReceipt,
     exportCsv,
     exportingCsv,
+    exportMembersBackup,
+    exportingBackup,
     acceptingKeys,
     removingKey,
     pagination: {

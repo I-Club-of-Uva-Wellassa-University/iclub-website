@@ -13,6 +13,7 @@ import Badge from '../../components/Badge'
 import Modal from '../../components/Modal'
 import Spinner from '../../components/Spinner'
 import { usePermission } from '../../hooks/usePermission'
+import { getDaysRemaining } from '../../services/adminService'
 
 function formatDateTime(iso) {
   if (!iso) return '—'
@@ -97,7 +98,14 @@ export default function ReceiptModal({
 
   const canAccept =
     registration?.status !== 'accepted' && can('registrations.accept')
-  const canRemove = can('registrations.remove')
+  const canRemove =
+    registration?.status !== 'accepted' && can('registrations.remove')
+  const daysRemaining = registration
+    ? (typeof registration.daysRemaining === 'number'
+        ? registration.daysRemaining
+        : getDaysRemaining(registration.expiresAt))
+    : null
+  const isExpired = registration?.status === 'accepted' && daysRemaining !== null && daysRemaining <= 0
 
   return (
     <Modal
@@ -169,12 +177,34 @@ export default function ReceiptModal({
               <div className="mt-1">
                 <Badge
                   dot
-                  variant={registration.status === 'accepted' ? 'accepted' : 'pending'}
+                  variant={
+                    isExpired
+                      ? 'danger'
+                      : registration.status === 'accepted'
+                        ? 'accepted'
+                        : 'pending'
+                  }
                 >
-                  {registration.status === 'accepted' ? 'Accepted' : 'Pending'}
+                  {isExpired ? 'Expired' : registration.status === 'accepted' ? 'Accepted' : 'Pending'}
                 </Badge>
               </div>
             </div>
+
+            {registration.status === 'accepted' && daysRemaining !== null && (
+              <div>
+                <p className="text-[11px] font-medium uppercase tracking-wider text-sky-900/65">
+                  Membership Validity
+                </p>
+                <p className="mt-0.5 text-xs font-semibold text-sky-950">
+                  {isExpired ? 'Expired (0 days left)' : `${daysRemaining} ${daysRemaining === 1 ? 'day' : 'days'} remaining`}
+                </p>
+                {registration.expiresAt && (
+                  <p className="text-[11px] text-sky-900/65">
+                    Expires {formatDateTime(registration.expiresAt)}
+                  </p>
+                )}
+              </div>
+            )}
 
             <div>
               <p className="text-[11px] font-medium uppercase tracking-wider text-sky-900/65">
@@ -182,6 +212,17 @@ export default function ReceiptModal({
               </p>
               <p className="mt-0.5 font-medium text-sky-950">{registration.fullName}</p>
             </div>
+
+            {registration.email && (
+              <div>
+                <p className="text-[11px] font-medium uppercase tracking-wider text-sky-900/65">
+                  University Email
+                </p>
+                <p className="mt-0.5 break-all font-mono text-xs text-sky-900">
+                  {registration.email}
+                </p>
+              </div>
+            )}
 
             <div>
               <p className="text-[11px] font-medium uppercase tracking-wider text-sky-900/65">

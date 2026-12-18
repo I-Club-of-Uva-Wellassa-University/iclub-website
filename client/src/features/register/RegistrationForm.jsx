@@ -4,13 +4,15 @@ import ReceiptUpload from './ReceiptUpload'
 import { submitRegistration } from '@/services/registrationService'
 import {
   ANNUAL_FEE_LKR,
+  EMAIL_MAX,
   STUDY_YEARS,
+  normalizeEmail,
   normalizeEnrollment,
   normalizeWhatsapp,
   validateRegistration,
 } from './formValidation'
 
-const FIELD_ORDER = ['fullName', 'enrollmentNo', 'studyYear', 'whatsapp', 'receipt']
+const FIELD_ORDER = ['fullName', 'enrollmentNo', 'email', 'studyYear', 'whatsapp', 'receipt']
 
 const SUBMIT_MESSAGES = {
   'invalid-input': 'Please check your details and try again.',
@@ -43,7 +45,7 @@ const Field = ({ id, label, error, hint, children }) => (
 )
 
 const RegistrationForm = ({ onSuccess, onBusyChange }) => {
-  const [values, setValues] = useState({ fullName: '', enrollmentNo: '', studyYear: '', whatsapp: '' })
+  const [values, setValues] = useState({ fullName: '', enrollmentNo: '', email: '', studyYear: '', whatsapp: '' })
   const [receipt, setReceipt] = useState(null) // { dataUrl, bytes }
   const [touched, setTouched] = useState({})
   const [submitted, setSubmitted] = useState(false)
@@ -91,6 +93,7 @@ const RegistrationForm = ({ onSuccess, onBusyChange }) => {
       await submitRegistration({
         fullName: values.fullName.trim().replace(/\s+/g, ' '),
         enrollmentNo: normalizeEnrollment(values.enrollmentNo).enrollmentNo,
+        email: normalizeEmail(values.email),
         studyYear: Number(values.studyYear),
         whatsapp: normalizeWhatsapp(values.whatsapp),
         receiptDataUrl: receipt.dataUrl,
@@ -123,20 +126,46 @@ const RegistrationForm = ({ onSuccess, onBusyChange }) => {
           />
         </Field>
 
-        <Field id="enrollmentNo" label="Enrollment Number" error={show('enrollmentNo')}>
+        <Field
+          id="enrollmentNo"
+          label="Enrollment Number"
+          error={show('enrollmentNo')}
+          hint="Enter your full UWU ICT enrollment number (e.g. UWU/ICT/24/001)."
+        >
           <input
             id="reg-enrollmentNo"
             type="text"
             autoComplete="off"
             autoCapitalize="characters"
             spellCheck={false}
-            placeholder="Your enrollment number"
+            placeholder="e.g. UWU/ICT/24/001"
             value={values.enrollmentNo}
             onChange={setValue('enrollmentNo')}
             onBlur={blur('enrollmentNo')}
             maxLength={30}
             className={`${inputBase} ${show('enrollmentNo') ? inputBad : inputOk}`}
             {...ariaFor('enrollmentNo')}
+          />
+        </Field>
+
+        <Field
+          id="email"
+          label="University Email (ICT)"
+          error={show('email')}
+          hint="Only UWU ICT student emails (@std.uwu.ac.lk) are allowed."
+        >
+          <input
+            id="reg-email"
+            type="email"
+            autoComplete="email"
+            spellCheck={false}
+            placeholder="ict24001@std.uwu.ac.lk"
+            value={values.email}
+            onChange={setValue('email')}
+            onBlur={blur('email')}
+            maxLength={EMAIL_MAX}
+            className={`${inputBase} ${show('email') ? inputBad : inputOk}`}
+            {...ariaFor('email')}
           />
         </Field>
 
@@ -200,7 +229,7 @@ const RegistrationForm = ({ onSuccess, onBusyChange }) => {
       <p className="reg-field flex items-start gap-2 text-xs leading-relaxed text-night-900/60">
         <ShieldCheck size={16} className="mt-0.5 shrink-0 text-sky-700" />
         <span>
-          We collect your name, enrollment number, study year, WhatsApp number and payment receipt only to manage iClub
+          We collect your name, enrollment number, university email, study year, WhatsApp number and payment receipt only to manage iClub
           membership. Only the iClub admins can see them.
         </span>
       </p>
