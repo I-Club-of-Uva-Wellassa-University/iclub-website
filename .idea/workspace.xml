@@ -4,7 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d91b4c5a-5c3a-4d1d-952b-535e1a33e9b8" name="Changes" comment="Student registration form done" />
+    <list default="true" id="d91b4c5a-5c3a-4d1d-952b-535e1a33e9b8" name="Changes" comment="Student registration form done">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/features/register/RegistrationForm.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/features/register/RegistrationForm.jsx" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -13,7 +16,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="feat/backend-registration-form" />
+        <entry key="$PROJECT_DIR$" value="feat/backend-registration" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -40,61 +43,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0027214892673297" />
-      <entry key="MS500" value="1.8549274843549866" />
-      <entry key="S2" value="4.540265231374649" />
-      <entry key="S5" value="5.841781885367973" />
-      <entry key="S10" value="6.396370346039876" />
-      <entry key="S30" value="7.917855830121119" />
-      <entry key="S60" value="10.705235122571128" />
-      <entry key="M2" value="13.982257516973826" />
-      <entry key="M5" value="17.815943952829887" />
-      <entry key="M10" value="22.379475602165847" />
-      <entry key="M15" value="27.0338958153235" />
-      <entry key="M30" value="40.64256315414139" />
-      <entry key="H1" value="59.98038147444894" />
-      <entry key="H2" value="79.84773281889402" />
-      <entry key="H4" value="95.72317926580793" />
-      <entry key="D1" value="114.42211614009632" />
-      <entry key="W1" value="118.32570459156463" />
+      <entry key="MS100" value="5.531338491846714E-61" />
+      <entry key="MS500" value="1.0178743793377342E-12" />
+      <entry key="S2" value="0.0031951593929337046" />
+      <entry key="S5" value="0.46843195532488247" />
+      <entry key="S10" value="2.9909644503974944" />
+      <entry key="S30" value="11.769502576377773" />
+      <entry key="S60" value="17.033601604143186" />
+      <entry key="M2" value="20.606210789150165" />
+      <entry key="M5" value="23.909459360721364" />
+      <entry key="M10" value="28.242439399466186" />
+      <entry key="M15" value="32.836116777832515" />
+      <entry key="M30" value="46.38051935171116" />
+      <entry key="H1" value="65.58935885935686" />
+      <entry key="H2" value="85.27548625440218" />
+      <entry key="H4" value="100.9862923741076" />
+      <entry key="D1" value="119.4756315700763" />
+      <entry key="W1" value="123.33363779359567" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="6.458613409243554E-206" />
-      <entry key="S5" value="8.751139199333695E-83" />
-      <entry key="S10" value="1.1050792868417391E-41" />
-      <entry key="S30" value="3.328596780038851E-14" />
-      <entry key="S60" value="2.5583848610264065E-7" />
-      <entry key="M2" value="7.157262866803977E-4" />
-      <entry key="M5" value="0.08874021651899926" />
-      <entry key="M10" value="0.4840079156481193" />
-      <entry key="M15" value="0.8887650090144846" />
-      <entry key="M30" value="1.741326445267686" />
-      <entry key="H1" value="2.5635860120995897" />
-      <entry key="H2" value="3.1745837207621204" />
-      <entry key="H4" value="3.555107559296881" />
-      <entry key="D1" value="3.9208218990106602" />
-      <entry key="W1" value="3.988557558502824" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0000000000001488" />
+      <entry key="S60" value="1.000000540908027" />
+      <entry key="M2" value="1.0010407004512445" />
+      <entry key="M5" value="1.1030746797152209" />
+      <entry key="M10" value="1.5216367966954083" />
+      <entry key="M15" value="1.9342521757412898" />
+      <entry key="M30" value="2.7853311422774807" />
+      <entry key="H1" value="3.5957758387407797" />
+      <entry key="H2" value="4.194452473146538" />
+      <entry key="H4" value="4.566215373881821" />
+      <entry key="D1" value="4.922860992138233" />
+      <entry key="W1" value="4.988853823941805" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.04801284519457024" />
-      <entry key="MS500" value="1.3769722680898737" />
-      <entry key="S2" value="4.379225382826302" />
-      <entry key="S5" value="5.772141607806326" />
-      <entry key="S10" value="6.360295976326941" />
-      <entry key="S30" value="7.892542636271337" />
-      <entry key="S60" value="10.675726664984968" />
-      <entry key="M2" value="13.957764120230241" />
-      <entry key="M5" value="17.889455574528046" />
-      <entry key="M10" value="22.85279355863653" />
-      <entry key="M15" value="27.913796344122545" />
-      <entry key="M30" value="42.377502476145345" />
-      <entry key="H1" value="62.539647535340876" />
-      <entry key="H2" value="83.01967218620965" />
-      <entry key="H4" value="99.27679898124485" />
-      <entry key="D1" value="118.34266162744836" />
-      <entry key="W1" value="122.3142218795503" />
+      <entry key="MS100" value="2.0795429958842104E-60" />
+      <entry key="MS500" value="1.953975741056007E-12" />
+      <entry key="S2" value="0.004112009027222581" />
+      <entry key="S5" value="0.5242607369140431" />
+      <entry key="S10" value="3.2064331971478555" />
+      <entry key="S30" value="12.328882803707275" />
+      <entry key="S60" value="17.769919539981668" />
+      <entry key="M2" value="21.46136630623044" />
+      <entry key="M5" value="24.949110842465224" />
+      <entry key="M10" value="29.72934612142395" />
+      <entry key="M15" value="34.74550199348608" />
+      <entry key="M30" value="49.15148946148902" />
+      <entry key="H1" value="69.17684471589273" />
+      <entry key="H2" value="89.46531754479814" />
+      <entry key="H4" value="105.55003451932008" />
+      <entry key="D1" value="124.39805246792031" />
+      <entry key="W1" value="128.32242797930198" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -106,26 +109,26 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "feat/backend-registration",
-    "javascript.preferred.runtime.type.id": "node",
-    "last_opened_file_path": "C:/Users/CHAMA COMPUTERS/WebstormProjects/iclub-website/client/landing",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "org.jetbrains.plugins.github.ui.GithubSettingsConfigurable",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;Development&quot;,
+    &quot;javascript.preferred.runtime.type.id&quot;: &quot;node&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/CHAMA COMPUTERS/WebstormProjects/iclub-website/client/landing&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;org.jetbrains.plugins.github.ui.GithubSettingsConfigurable&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\CHAMA COMPUTERS\WebstormProjects\iclub-website\client\landing" />
@@ -159,6 +162,8 @@
       <workItem from="1797518972256" duration="3921000" />
       <workItem from="1797544753058" duration="85000" />
       <workItem from="1797544883136" duration="5819000" />
+      <workItem from="1797552691576" duration="417000" />
+      <workItem from="1797563401548" duration="626000" />
     </task>
     <task id="LOCAL-00001" summary="last">
       <option name="closed" value="true" />
@@ -245,6 +250,17 @@
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="last" />
