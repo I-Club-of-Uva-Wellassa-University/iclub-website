@@ -179,10 +179,33 @@ const RegistrationForm = ({ onSuccess, onBusyChange }) => {
 
         <div className="reg-field" data-field="receipt">
           <p className="mb-1.5 block text-sm font-medium text-night-900">Payment Receipt</p>
-          <p className="mb-2 text-xs text-night-900/60">
-            Annual membership fee: <span className="font-semibold text-night-900">LKR {ANNUAL_FEE_LKR}</span>. Upload a photo or
-            screenshot of your payment receipt.
-          </p>
+          <div className="mb-3 text-xs text-night-900/60">
+            <p>
+              Annual membership fee:{" "}
+              <span className="font-semibold text-night-900">
+      LKR {ANNUAL_FEE_LKR}
+    </span>
+            </p>
+
+            <p className="mt-2 font-semibold text-night-900">
+              Payment Instructions
+            </p>
+
+            <p className="mt-1">
+              If you haven't paid the annual membership fee, please transfer the
+              payment to:
+            </p>
+
+            <div className="mt-2 space-y-1">
+              <p>Account Number: 94472206</p>
+              <p>Account Name: Armls Rathnayake</p>
+              <p>Bank: Bank of Ceylon (BOC)</p>
+            </div>
+
+            <p className="mt-2">
+              Please upload your payment receipt below after completing the payment.
+            </p>
+          </div>
           <ReceiptUpload
             id="reg-receipt"
             value={receipt}
