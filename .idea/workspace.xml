@@ -13,7 +13,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="feat/backend-registration" />
+        <entry key="$PROJECT_DIR$" value="feat/backend-registration-form" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -24,6 +24,14 @@
     &quot;assignee&quot;: &quot;Dilum435&quot;
   }
 }</component>
+  <component name="GithubProjectSettings">
+    <option name="branchProtectionPatterns">
+      <list>
+        <option value="main" />
+        <option value="develop" />
+      </list>
+    </option>
+  </component>
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/I-Club-of-Uva-Wellassa-University/iclub-website.git&quot;,
@@ -32,61 +40,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.000134509901841" />
-      <entry key="MS500" value="1.1694457843463528" />
-      <entry key="S2" value="2.110217425451374" />
-      <entry key="S5" value="4.033987578176865" />
-      <entry key="S10" value="6.314786719629177" />
-      <entry key="S30" value="9.823081455464736" />
-      <entry key="S60" value="11.238893689996708" />
-      <entry key="M2" value="12.080659762658161" />
-      <entry key="M5" value="13.453448456966113" />
-      <entry key="M10" value="17.147383387125206" />
-      <entry key="M15" value="21.53884266504085" />
-      <entry key="M30" value="34.880758215832316" />
-      <entry key="H1" value="53.945471721098144" />
-      <entry key="H2" value="73.50789369647846" />
-      <entry key="H4" value="89.12418743518681" />
-      <entry key="D1" value="107.50286879771477" />
-      <entry key="W1" value="111.33765565246378" />
+      <entry key="MS100" value="1.0027214892673297" />
+      <entry key="MS500" value="1.8549274843549866" />
+      <entry key="S2" value="4.540265231374649" />
+      <entry key="S5" value="5.841781885367973" />
+      <entry key="S10" value="6.396370346039876" />
+      <entry key="S30" value="7.917855830121119" />
+      <entry key="S60" value="10.705235122571128" />
+      <entry key="M2" value="13.982257516973826" />
+      <entry key="M5" value="17.815943952829887" />
+      <entry key="M10" value="22.379475602165847" />
+      <entry key="M15" value="27.0338958153235" />
+      <entry key="M30" value="40.64256315414139" />
+      <entry key="H1" value="59.98038147444894" />
+      <entry key="H2" value="79.84773281889402" />
+      <entry key="H4" value="95.72317926580793" />
+      <entry key="D1" value="114.42211614009632" />
+      <entry key="W1" value="118.32570459156463" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="7.858375680868975E-192" />
-      <entry key="S5" value="3.768269808957456E-77" />
-      <entry key="S10" value="7.251571578947279E-39" />
-      <entry key="S30" value="2.892504801423644E-13" />
-      <entry key="S60" value="7.541753376840996E-7" />
-      <entry key="M2" value="0.0012288537324370585" />
-      <entry key="M5" value="0.1101594538253938" />
-      <entry key="M10" value="0.5392660867252396" />
-      <entry key="M15" value="0.955184745218736" />
-      <entry key="M30" value="1.8052211398353013" />
-      <entry key="H1" value="2.6101952844379315" />
-      <entry key="H2" value="3.2033127225191906" />
-      <entry key="H4" value="3.5711576414682145" />
-      <entry key="D1" value="3.9237665573217346" />
-      <entry key="W1" value="3.9889853536683315" />
+      <entry key="S2" value="6.458613409243554E-206" />
+      <entry key="S5" value="8.751139199333695E-83" />
+      <entry key="S10" value="1.1050792868417391E-41" />
+      <entry key="S30" value="3.328596780038851E-14" />
+      <entry key="S60" value="2.5583848610264065E-7" />
+      <entry key="M2" value="7.157262866803977E-4" />
+      <entry key="M5" value="0.08874021651899926" />
+      <entry key="M10" value="0.4840079156481193" />
+      <entry key="M15" value="0.8887650090144846" />
+      <entry key="M30" value="1.741326445267686" />
+      <entry key="H1" value="2.5635860120995897" />
+      <entry key="H2" value="3.1745837207621204" />
+      <entry key="H4" value="3.555107559296881" />
+      <entry key="D1" value="3.9208218990106602" />
+      <entry key="W1" value="3.988557558502824" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9396517797365419" />
-      <entry key="MS500" value="1.155499488079878" />
-      <entry key="S2" value="2.044087128621813" />
-      <entry key="S5" value="3.884564791589039" />
-      <entry key="S10" value="6.142468974125835" />
-      <entry key="S30" value="9.708875901494343" />
-      <entry key="S60" value="11.169934507845017" />
-      <entry key="M2" value="12.043869203326027" />
-      <entry key="M5" value="13.54622793824887" />
-      <entry key="M10" value="17.675423480495166" />
-      <entry key="M15" value="22.48494066501436" />
-      <entry key="M30" value="36.67957021426484" />
-      <entry key="H1" value="56.551372797522404" />
-      <entry key="H2" value="76.7085898121871" />
-      <entry key="H4" value="92.6938762387087" />
-      <entry key="D1" value="111.42636300696441" />
-      <entry key="W1" value="115.32660134107361" />
+      <entry key="MS100" value="0.04801284519457024" />
+      <entry key="MS500" value="1.3769722680898737" />
+      <entry key="S2" value="4.379225382826302" />
+      <entry key="S5" value="5.772141607806326" />
+      <entry key="S10" value="6.360295976326941" />
+      <entry key="S30" value="7.892542636271337" />
+      <entry key="S60" value="10.675726664984968" />
+      <entry key="M2" value="13.957764120230241" />
+      <entry key="M5" value="17.889455574528046" />
+      <entry key="M10" value="22.85279355863653" />
+      <entry key="M15" value="27.913796344122545" />
+      <entry key="M30" value="42.377502476145345" />
+      <entry key="H1" value="62.539647535340876" />
+      <entry key="H2" value="83.01967218620965" />
+      <entry key="H4" value="99.27679898124485" />
+      <entry key="D1" value="118.34266162744836" />
+      <entry key="W1" value="122.3142218795503" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -106,7 +114,7 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "feat/backend-registration-form",
+    "git-widget-placeholder": "feat/backend-registration",
     "javascript.preferred.runtime.type.id": "node",
     "last_opened_file_path": "C:/Users/CHAMA COMPUTERS/WebstormProjects/iclub-website/client/landing",
     "node.js.detected.package.eslint": "true",
