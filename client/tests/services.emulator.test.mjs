@@ -9,6 +9,7 @@ import {
   adminSignOut,
   getReceipt,
   getRegistrationCounts,
+  listMembersBackup,
   listRegistrations,
   removeRegistration,
   submitRegistration,
@@ -65,12 +66,13 @@ test('Service layer end-to-end integration against Firebase Emulators', async (t
   await seedAdminDoc(adminCred.user.uid, 'service-admin@example.com')
   await adminSignOut()
 
-  // 1. Submit invalid input -> throws invalid-input
+  // 1. Non-ICT or non-UWU email -> throws invalid-input
   await assert.rejects(
     () =>
       submitRegistration({
-        fullName: 'A',
+        fullName: 'Kasun Perera',
         enrollmentNo: 'UWU/CST/22/001',
+        email: 'cst22001@std.uwu.ac.lk',
         studyYear: 2,
         whatsapp: '0712345678',
         receiptDataUrl: VALID_JPEG,
@@ -78,10 +80,11 @@ test('Service layer end-to-end integration against Firebase Emulators', async (t
     (err) => err.code === 'invalid-input'
   )
 
-  // 2. Submit valid registrations
+  // 2. Submit valid registrations with UWU ICT student email
   const r1 = await submitRegistration({
     fullName: 'Kasun Perera',
-    enrollmentNo: 'uwu/cst/22/001',
+    enrollmentNo: 'uwu/ict/24/001',
+    email: 'ICT24001@std.uwu.ac.lk',
     studyYear: 2,
     whatsapp: '071 234 5678',
     receiptDataUrl: VALID_JPEG,
@@ -90,7 +93,8 @@ test('Service layer end-to-end integration against Firebase Emulators', async (t
 
   await submitRegistration({
     fullName: 'Amaya Fernando',
-    enrollmentNo: 'UWU/IIT/21/015',
+    enrollmentNo: 'UWU/ICT/21/015',
+    email: 'ict21015@std.uwu.ac.lk',
     studyYear: 3,
     whatsapp: '+94771234567',
     receiptDataUrl: VALID_JPEG,
@@ -101,7 +105,8 @@ test('Service layer end-to-end integration against Firebase Emulators', async (t
     () =>
       submitRegistration({
         fullName: 'Kasun Perera',
-        enrollmentNo: 'UWU/CST/22/001',
+        enrollmentNo: 'UWU/ICT/24/001',
+        email: 'ict24001@std.uwu.ac.lk',
         studyYear: 2,
         whatsapp: '0712345678',
         receiptDataUrl: VALID_JPEG,
@@ -126,6 +131,7 @@ test('Service layer end-to-end integration against Firebase Emulators', async (t
 
   const allList = await listRegistrations({ studyYear: 'all', status: 'all', cursor: null })
   assert.equal(allList.items.length, 2)
+  assert.equal(allList.items.some((i) => i.email === 'ict24001@std.uwu.ac.lk'), true)
 
   const page1 = await listRegistrations({ pageSize: 1 })
   assert.equal(page1.items.length, 1)
@@ -135,40 +141,53 @@ test('Service layer end-to-end integration against Firebase Emulators', async (t
   assert.equal(page2.nextCursor, null)
 
   // Search by prefix (case-insensitive with slashes)
-  const searched = await listRegistrations({ search: 'uwu/cst' })
+  const searched = await listRegistrations({ search: 'uwu/ict/24' })
   assert.equal(searched.items.length, 1)
-  assert.equal(searched.items[0].enrollmentKey, 'UWU-CST-22-001')
+  assert.equal(searched.items[0].enrollmentKey, 'UWU-ICT-24-001')
 
   // Filter by studyYear
   const year3 = await listRegistrations({ studyYear: 3 })
   assert.equal(year3.items.length, 1)
-  assert.equal(year3.items[0].enrollmentKey, 'UWU-IIT-21-015')
+  assert.equal(year3.items[0].enrollmentKey, 'UWU-ICT-21-015')
 
   // 7. Get receipt
-  const receipt = await getReceipt('UWU/CST/22/001')
+  const receipt = await getReceipt('UWU/ICT/24/001')
   assert.equal(receipt, VALID_JPEG)
 
-  // 8. Accept registration returns full plain registration object
-  const acceptedRow = await acceptRegistration('UWU-CST-22-001')
+  // 8. Accept registration sets 1-year expiry + daysRemaining + creates members backup
+  const acceptedRow = await acceptRegistration('UWU-ICT-24-001')
   assert.equal(acceptedRow.ok, true)
   assert.equal(acceptedRow.fullName, 'Kasun Perera')
+  assert.equal(acceptedRow.email, 'ict24001@std.uwu.ac.lk')
   assert.equal(acceptedRow.status, 'accepted')
   assert.equal(acceptedRow.reviewedBy, adminCred.user.uid)
   assert.ok(acceptedRow.reviewedAt)
+  assert.ok(acceptedRow.expiresAt)
+  assert.ok(acceptedRow.daysRemaining >= 365 && acceptedRow.daysRemaining <= 366)
+
+  const backupMembers = await listMembersBackup()
+  assert.equal(backupMembers.length, 1)
+  assert.equal(backupMembers[0].enrollmentKey, 'UWU-ICT-24-001')
+  assert.equal(backupMembers[0].email, 'ict24001@std.uwu.ac.lk')
+  assert.equal(backupMembers[0].status, 'active')
+  assert.ok(backupMembers[0].daysRemaining >= 365 && backupMembers[0].daysRemaining <= 366)
 
   const countsAfterAccept = await getRegistrationCounts()
   assert.deepEqual(countsAfterAccept, { total: 2, pending: 1, accepted: 1 })
 
-  const acceptedList = await listRegistrations({ status: 'accepted' })
-  assert.equal(acceptedList.items.length, 1)
-  assert.equal(acceptedList.items[0].reviewedBy, adminCred.user.uid)
-  assert.ok(acceptedList.items[0].reviewedAt)
+  // 9. Deleting an accepted registration is blocked; removing pending registration succeeds and leaves backup intact
+  await assert.rejects(
+    () => removeRegistration('UWU-ICT-24-001'),
+    (err) => err.code === 'cannot-delete-accepted'
+  )
+  assert.equal((await listMembersBackup()).length, 1)
 
-  // 9. Remove registration + receipt
-  await removeRegistration('UWU-CST-22-001')
+  await removeRegistration('UWU-ICT-21-015')
   const afterRemove = await listRegistrations()
   assert.equal(afterRemove.items.length, 1)
-  assert.equal(await getReceipt('UWU-CST-22-001'), null)
+  assert.equal(afterRemove.items[0].enrollmentKey, 'UWU-ICT-24-001')
+  assert.equal(await getReceipt('UWU-ICT-21-015'), null)
+  assert.equal((await listMembersBackup()).length, 1)
 
   await adminSignOut()
 })

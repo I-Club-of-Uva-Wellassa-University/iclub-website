@@ -5,6 +5,7 @@ import DataTable from '../../components/DataTable'
 import EmptyState from '../../components/EmptyState'
 import Spinner from '../../components/Spinner'
 import { usePermission } from '../../hooks/usePermission'
+import { getDaysRemaining } from '../../services/adminService'
 
 function formatDateTime(iso) {
   if (!iso) return '—'
@@ -17,6 +18,40 @@ function formatDateTime(iso) {
     hour: '2-digit',
     minute: '2-digit',
   })
+}
+
+function formatExpiryLabel(row) {
+  if (row.status !== 'accepted') return null
+  const days = typeof row.daysRemaining === 'number' ? row.daysRemaining : getDaysRemaining(row.expiresAt)
+  if (days === null) return null
+  if (days <= 0) return 'Expired (0 days left)'
+  return `${days} ${days === 1 ? 'day' : 'days'} left`
+}
+
+function renderMembershipBadge(row) {
+  if (row.status !== 'accepted') {
+    return (
+      <Badge dot variant="pending">
+        Pending
+      </Badge>
+    )
+  }
+
+  const days = typeof row.daysRemaining === 'number' ? row.daysRemaining : getDaysRemaining(row.expiresAt)
+  const isExpired = days !== null && days <= 0
+
+  return (
+    <div className="flex flex-col items-start gap-1">
+      <Badge dot variant={isExpired ? 'danger' : 'accepted'}>
+        {isExpired ? 'Expired' : 'Accepted'}
+      </Badge>
+      {days !== null && (
+        <span className="whitespace-nowrap text-[11px] font-medium text-sky-900/70">
+          {formatExpiryLabel(row)}
+        </span>
+      )}
+    </div>
+  )
 }
 
 export default function RegistrationsTable({
@@ -78,7 +113,7 @@ export default function RegistrationsTable({
             </button>
           )}
 
-          {can('registrations.remove') && (
+          {!isAccepted && can('registrations.remove') && (
             <button
               type="button"
               disabled={isRemoving || isAccepting}
@@ -102,7 +137,12 @@ export default function RegistrationsTable({
         key: 'fullName',
         label: 'Full Name',
         render: (row) => (
-          <span className="font-medium text-sky-950">{row.fullName}</span>
+          <div>
+            <p className="font-medium text-sky-950">{row.fullName}</p>
+            {row.email && (
+              <p className="font-mono text-[11px] text-sky-900/65">{row.email}</p>
+            )}
+          </div>
         ),
       },
       {
@@ -130,12 +170,8 @@ export default function RegistrationsTable({
       },
       {
         key: 'status',
-        label: 'Status',
-        render: (row) => (
-          <Badge dot variant={row.status === 'accepted' ? 'accepted' : 'pending'}>
-            {row.status === 'accepted' ? 'Accepted' : 'Pending'}
-          </Badge>
-        ),
+        label: 'Membership',
+        render: (row) => renderMembershipBadge(row),
       },
       {
         key: 'createdAt',
@@ -166,10 +202,13 @@ export default function RegistrationsTable({
             <p className="mt-0.5 font-mono text-xs font-medium text-sky-800">
               {row.enrollmentNo}
             </p>
+            {row.email && (
+              <p className="mt-0.5 truncate font-mono text-[11px] text-sky-900/65">
+                {row.email}
+              </p>
+            )}
           </div>
-          <Badge dot variant={row.status === 'accepted' ? 'accepted' : 'pending'}>
-            {row.status === 'accepted' ? 'Accepted' : 'Pending'}
-          </Badge>
+          {renderMembershipBadge(row)}
         </div>
 
         <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-xs">

@@ -15,12 +15,15 @@ import {
   query,
   serverTimestamp,
   startAfter,
-  updateDoc,
   where,
   writeBatch,
 } from 'firebase/firestore'
 import { auth, db } from '../lib/firebase.js'
-import { normalizeEnrollment } from '../shared/validation.js'
+import {
+  computeMembershipExpiry,
+  getDaysRemaining,
+  normalizeEnrollmentKey,
+} from '../features/register/formValidation.js'
 
 const DEFAULT_PAGE_SIZE = 25
 
@@ -51,16 +54,39 @@ function toIsoString(value) {
 
 function toPlainRegistration(docSnap) {
   const data = docSnap.data()
+  const expiresAt = toIsoString(data.expiresAt)
   return {
     enrollmentKey: data.enrollmentKey ?? docSnap.id,
     enrollmentNo: data.enrollmentNo ?? '',
     fullName: data.fullName ?? '',
+    email: data.email ?? '',
     studyYear: data.studyYear ?? null,
     whatsapp: data.whatsapp ?? '',
     status: data.status ?? 'pending',
     createdAt: toIsoString(data.createdAt),
     reviewedAt: toIsoString(data.reviewedAt),
     reviewedBy: data.reviewedBy ?? null,
+    expiresAt,
+    daysRemaining: getDaysRemaining(expiresAt),
+  }
+}
+
+function toPlainMemberBackup(docSnap) {
+  const data = docSnap.data()
+  const expiresAt = toIsoString(data.expiresAt)
+  const daysRemaining = getDaysRemaining(expiresAt)
+  return {
+    enrollmentKey: data.enrollmentKey ?? docSnap.id,
+    enrollmentNo: data.enrollmentNo ?? '',
+    fullName: data.fullName ?? '',
+    email: data.email ?? '',
+    studyYear: data.studyYear ?? null,
+    whatsapp: data.whatsapp ?? '',
+    status: daysRemaining === 0 ? 'expired' : data.status ?? 'active',
+    approvedAt: toIsoString(data.approvedAt),
+    expiresAt,
+    daysRemaining,
+    approvedBy: data.approvedBy ?? null,
   }
 }
 
@@ -143,7 +169,7 @@ export async function listRegistrations({
     constraints.push(where('status', '==', status))
   }
 
-  const searchPrefix = typeof search === 'string' ? normalizeEnrollment(search) : ''
+  const searchPrefix = typeof search === 'string' ? normalizeEnrollmentKey(search) : ''
 
   if (searchPrefix) {
     constraints.push(where('enrollmentKey', '>=', searchPrefix))
@@ -209,7 +235,7 @@ export async function getRegistrationCounts() {
  * Returns the data URL string, or null if not found.
  */
 export async function getReceipt(enrollmentKey) {
-  const key = normalizeEnrollment(enrollmentKey)
+  const key = normalizeEnrollmentKey(enrollmentKey)
   if (!key) {
     throw createAdminError('invalid-input', 'Invalid enrollment key.')
   }
@@ -220,10 +246,11 @@ export async function getReceipt(enrollmentKey) {
 }
 
 /**
- * Mark a registration as accepted, recording reviewedAt and reviewedBy.
+ * Mark a registration as accepted, set automatic 1-year expiration,
+ * and write a separate backup record in `members/{enrollmentKey}` atomically.
  */
 export async function acceptRegistration(enrollmentKey) {
-  const key = normalizeEnrollment(enrollmentKey)
+  const key = normalizeEnrollmentKey(enrollmentKey)
   if (!key) {
     throw createAdminError('invalid-input', 'Invalid enrollment key.')
   }
@@ -234,32 +261,109 @@ export async function acceptRegistration(enrollmentKey) {
   }
 
   const regRef = doc(db, 'registrations', key)
+  const regSnap = await getDoc(regRef)
+  if (!regSnap.exists()) {
+    throw createAdminError('not-found', 'Registration record not found.')
+  }
 
-  await updateDoc(regRef, {
+  const regData = regSnap.data()
+  const expiresAtTs = Timestamp.fromDate(computeMembershipExpiry(new Date()))
+  const memberRef = doc(db, 'members', key)
+  const auditRef = doc(collection(db, 'audit_logs'))
+
+  const batch = writeBatch(db)
+  batch.update(regRef, {
     status: 'accepted',
     reviewedAt: serverTimestamp(),
     reviewedBy: currentUser.uid,
+    expiresAt: expiresAtTs,
   })
+  batch.set(memberRef, {
+    enrollmentKey: key,
+    enrollmentNo: regData.enrollmentNo ?? '',
+    fullName: regData.fullName ?? '',
+    email: regData.email ?? '',
+    studyYear: regData.studyYear ?? null,
+    whatsapp: regData.whatsapp ?? '',
+    status: 'active',
+    approvedAt: serverTimestamp(),
+    expiresAt: expiresAtTs,
+    approvedBy: currentUser.uid,
+  })
+  batch.set(auditRef, {
+    action: 'accept',
+    enrollmentKey: key,
+    enrollmentNo: regData.enrollmentNo ?? '',
+    email: regData.email ?? '',
+    performedBy: currentUser.uid,
+    performedAt: serverTimestamp(),
+  })
+
+  await batch.commit()
 
   const updatedSnap = await getDoc(regRef)
   return {
     ok: true,
-    ...(updatedSnap.exists() ? toPlainRegistration(updatedSnap) : { enrollmentKey: key, status: 'accepted' }),
+    ...(updatedSnap.exists()
+      ? toPlainRegistration(updatedSnap)
+      : {
+          enrollmentKey: key,
+          status: 'accepted',
+          expiresAt: expiresAtTs.toDate().toISOString(),
+          daysRemaining: getDaysRemaining(expiresAtTs.toDate()),
+        }),
   }
 }
 
 /**
- * Delete both the registration and its receipt in a single atomic batch.
+ * List approved member backup records from `members` collection.
+ */
+export async function listMembersBackup() {
+  const snap = await getDocs(query(collection(db, 'members'), orderBy('expiresAt', 'asc')))
+  return snap.docs.map(toPlainMemberBackup)
+}
+
+/**
+ * Remove an unapproved (pending) registration and its receipt in one atomic batch,
+ * recording an immutable audit log entry. Approved registrations and member backups
+ * cannot be deleted.
  */
 export async function removeRegistration(enrollmentKey) {
-  const key = normalizeEnrollment(enrollmentKey)
+  const key = normalizeEnrollmentKey(enrollmentKey)
   if (!key) {
     throw createAdminError('invalid-input', 'Invalid enrollment key.')
   }
 
+  const currentUser = auth.currentUser
+  if (!currentUser) {
+    throw createAdminError('unauthenticated', 'Admin sign-in is required.')
+  }
+
+  const regRef = doc(db, 'registrations', key)
+  const regSnap = await getDoc(regRef)
+  if (!regSnap.exists()) {
+    throw createAdminError('not-found', 'Registration record not found.')
+  }
+
+  const regData = regSnap.data()
+  if (regData.status === 'accepted') {
+    throw createAdminError(
+      'cannot-delete-accepted',
+      'Approved registrations cannot be deleted.'
+    )
+  }
+
   const batch = writeBatch(db)
-  batch.delete(doc(db, 'registrations', key))
+  batch.delete(regRef)
   batch.delete(doc(db, 'receipts', key))
+  batch.set(doc(collection(db, 'audit_logs')), {
+    action: 'remove_pending',
+    enrollmentKey: key,
+    enrollmentNo: regData.enrollmentNo ?? '',
+    email: regData.email ?? '',
+    performedBy: currentUser.uid,
+    performedAt: serverTimestamp(),
+  })
   await batch.commit()
 
   return { ok: true }

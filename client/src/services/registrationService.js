@@ -1,6 +1,6 @@
 import { doc, serverTimestamp, writeBatch } from 'firebase/firestore'
 import { db } from '../lib/firebase.js'
-import { validateRegistrationInput } from '../shared/validation.js'
+import { validateRegistrationInput } from '../features/register/formValidation.js'
 
 function createServiceError(code, message) {
   const error = new Error(message)
@@ -35,12 +35,14 @@ function mapSubmissionError(err) {
 
 /**
  * Submit a student registration and receipt image atomically in one Firestore batch.
+ * Requires a valid UWU ICT university email (@std.uwu.ac.lk).
  * Resolves to { ok: true }.
  * Throws an Error with .code in ['invalid-input', 'duplicate-or-denied', 'network', 'unknown'].
  */
 export async function submitRegistration({
   fullName,
   enrollmentNo,
+  email,
   studyYear,
   whatsapp,
   receiptDataUrl,
@@ -48,6 +50,7 @@ export async function submitRegistration({
   const { valid, normalized } = validateRegistrationInput({
     fullName,
     enrollmentNo,
+    email,
     studyYear,
     whatsapp,
     receiptDataUrl,
@@ -65,6 +68,7 @@ export async function submitRegistration({
     fullName: normalized.fullName,
     enrollmentNo: normalized.enrollmentNo,
     enrollmentKey: normalized.enrollmentKey,
+    email: normalized.email,
     studyYear: normalized.studyYear,
     whatsapp: normalized.whatsapp,
     status: 'pending',
